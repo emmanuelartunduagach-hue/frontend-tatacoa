@@ -1,0 +1,726 @@
+/* CONTENEDOR GENERAL */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f5f3ef;
+}
+/* barra superior */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 50px;
+    background-color: #f3f2ef;
+    border-bottom: 1px solid #e0e0e0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1100;
+    transition: padding 260ms ease, box-shadow 260ms ease, background-color 260ms ease, transform 260ms ease;
+    will-change: padding, box-shadow, transform;
+}
+.logo a {
+    display: inline-flex;
+    align-items: center;
+}
+/* LOGO */
+.logo img {
+    height: 72px;
+    transition: height 260ms ease, transform 260ms ease;
+}
+
+.navbar--scrolled .logo img {
+    height: 52px;
+}
+
+/* CONTENEDOR LINKS */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+/* ITEMS GENERALES */
+.nav-item {
+    text-decoration: none;
+    color: #6b5b53;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 18px;
+    padding: 8px 16px;
+    border-radius: 12px;
+    transition: background-color 220ms ease, color 220ms ease, transform 220ms ease, opacity 220ms ease;
+}
+
+/* ICONOS */
+.nav-links i {
+    font-size: 18px;
+}
+
+/* ICONO Opiniones */
+.nav-item i {
+    color: #8d6e63;
+}
+
+.nav-text {
+    display: inline-block;
+    transition: opacity 180ms ease, width 180ms ease, margin 180ms ease, transform 180ms ease;
+}
+
+.navbar--scrolled .nav-text {
+    width: 0;
+    margin: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateY(-2px);
+    pointer-events: none;
+}
+
+.navbar--icons-only .nav-text {
+    width: 0;
+    margin: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateY(-2px);
+    pointer-events: none;
+}
+
+/* BOTÓN (Inicio) */
+.nav-item.active {
+    background-color: #2e7d32;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 12px;
+}
+
+/* ICONO inicio */
+.nav-item.active i {
+    color: white;
+}
+
+/* BOTÓN ACCEDER */
+.btn {
+    text-decoration: none;
+    background-color: #43a047;
+    color: white;
+    padding: 8px 18px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    transition: background-color 220ms ease, transform 220ms ease, opacity 220ms ease;
+}
+
+/* ICONO ACCEDER */
+.btn i {
+    color: white;
+}
+.nav-item:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+}
+
+.btn:hover {
+    background-color: #388e3c;
+    transform: translateY(-1px);
+}
+
+.galeria{
+    width: min(88%, 1360px);
+    margin: 18px auto 34px;
+    padding: 0 12px;
+}
+
+/* IMAGEN PRINCIPAL */
+.imagen-principal{
+    position: relative;
+    width: 100%;
+    height: 440px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #f2f2f2;
+}
+
+/* IMAGEN GRANDE */
+.imagen-principal img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.imagen-principal img.cambiando{
+    opacity: 0;
+    transform: scale(1.01);
+}
+
+/* RATING */
+.rating{
+    position: absolute;
+    top: 18px;
+    left: 18px;
+
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    background: rgba(255,255,255,0.92);
+    padding: 8px 14px;
+    border-radius: 999px;
+
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    backdrop-filter: blur(8px);
+}
+
+.estrella{
+    color: #FFC107;
+    font-size: 20px;
+}
+
+.numero{
+    color: #2E7D32;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.texto{
+    color: #777;
+    font-size: 16px;
+}
+
+/* MINIATURAS */
+.miniaturas{
+    margin-top: 14px;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+/* CARD MINIATURA */
+.miniatura{
+    height: 104px;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    opacity: 0.65;
+    transition: opacity 0.2s ease, border-color 0.2s ease;
+    border: 2px solid transparent;
+}
+
+/* ACTIVA */
+.miniatura.activa{
+    opacity: 1;
+    border-color: #FF9800;
+}
+
+/* HOVER */
+.miniatura:hover{
+    opacity: 1;
+}
+
+/* IMAGEN MINIATURA */
+.miniatura img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+@media (max-width: 768px){
+    .galeria{
+        width: min(94%, 900px);
+        margin: 14px auto 28px;
+        padding: 0 10px;
+    }
+
+    .imagen-principal{
+        height: 300px;
+        border-radius: 12px;
+    }
+
+    .rating{
+        top: 12px;
+        left: 12px;
+        padding: 7px 11px;
+    }
+
+    .texto{
+        display: none;
+    }
+
+    .miniaturas{
+        gap: 8px;
+    }
+
+    .miniatura{
+        height: 78px;
+        border-radius: 8px;
+    }
+}
+/* ===== SECCIÓN TOUR ===== */
+
+.tour-section{
+    width: 100%;
+    margin: 18px auto 34px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 18px;
+    align-items: start;
+}
+
+/* ===== TITULO ===== */
+
+.tour-header h1{
+    font-size: clamp(30px, 4vw, 42px);
+    color: #2E7D32;
+    line-height: 1.1;
+    margin: 0 0 8px;
+}
+
+.tour-meta{
+    display: flex;
+    gap: 20px;
+    color: #8b5e3c;
+    font-size: 20px;
+    margin-bottom: 16px;
+}
+
+.tour-meta i{
+    color: #f59e0b;
+}
+
+/* ===== CARDS ===== */
+
+.card{
+    background: white;
+    border: 1px solid rgba(46,125,50,0.12);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 12px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.05);
+}
+
+.card:hover{
+    transform: none;
+}
+
+.card h2{
+    color: #2E7D32;
+    margin: 0 0 12px;
+    font-size: 22px;
+}
+
+.card p{
+    color: #7c5b43;
+    font-size: 18px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* ===== INCLUYE ===== */
+
+.incluye{
+    background: #fbf8ed;
+    border-color: #d8e2c8;
+}
+
+.incluye-grid{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 14px;
+}
+
+.incluye-item{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #7c5b43;
+    font-size: 18px;
+}
+
+.incluye-item i{
+    width: 34px;
+    height: 34px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2E7D32;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+}
+
+/* ===== ITINERARIO ===== */
+
+.itinerario{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.paso{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #7c5b43;
+    font-size: 18px;
+}
+
+.paso span{
+    min-width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #FFA500;
+    color: white;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ===== PANEL DERECHO ===== */
+
+.reserva-card{
+    background: white;
+    border: 1px solid rgba(46,125,50,0.12);
+    border-radius: 14px;
+    padding: 20px;
+    height: fit-content;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 18px;
+}
+
+.precio-label{
+    color: #8b8b8b;
+    font-size: 16px;
+    margin: 0 0 4px;
+}
+
+.precio{
+    color: #ff8c00;
+    font-size: 36px;
+    line-height: 1;
+    margin: 0 0 18px;
+}
+
+.reserva-card label{
+    display: block;
+    margin-bottom: 7px;
+    margin-top: 14px;
+    color: #2E7D32;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.reserva-card input{
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    outline: none;
+    box-sizing: border-box;
+    font-size: 18px;
+}
+
+/* ===== CONTADOR ===== */
+
+.contador{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.contador button{
+    width: 34px;
+    height: 34px;
+    border: none;
+    background: #2E7D32;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.contador button:hover{
+    transform: translateY(-1px);
+}
+
+.contador button:disabled{
+    cursor: not-allowed;
+    opacity: 0.45;
+    transform: none;
+}
+
+.contador input{
+    text-align: center;
+    height: 34px;
+    padding: 0;
+    font-weight: 700;
+}
+
+/* ===== HABITACIONES ===== */
+
+.reserva-card h3{
+    margin: 18px 0 12px;
+    color: #2E7D32;
+    font-size: 18px;
+}
+
+.habitacion{
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    background: white;
+    color: #5f4b3c;
+    font: inherit;
+    text-align: left;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.habitacion.activa{
+    border: 2px solid #2E7D32;
+    background: #f7fff8;
+}
+
+.habitacion:hover{
+    transform: translateY(-1px);
+    border-color: #8fbf91;
+}
+
+.habitacion-icon{
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: #eef7ef;
+    color: #2E7D32;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 8px;
+}
+
+.habitacion strong{
+    color: #2E7D32;
+    font-size: 18px;
+}
+
+.habitacion p{
+    color: #8b8b8b;
+    margin: 5px 0 0 34px;
+    font-size: 18px;
+}
+
+.precios{
+    display: flex;
+    flex-direction: column;
+    color: #2E7D32;
+    font-weight: 700;
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+.reserva-card .transporte-card{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border: 1px solid #f0c66d;
+    background: #fffaf0;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 12px 0 16px;
+    cursor: pointer;
+    color: inherit;
+    font-weight: 400;
+}
+
+.transporte-info{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #6b5b53;
+}
+
+.transporte-info i{
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: #ff9800;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.transporte-info strong{
+    display: block;
+    color: #2E7D32;
+    font-size: 18px;
+}
+
+.transporte-info small{
+    color: #8b8b8b;
+    font-size: 16px;
+}
+
+.switch input{
+    display: none;
+}
+
+.switch span{
+    position: relative;
+    display: block;
+    width: 40px;
+    height: 22px;
+    border-radius: 999px;
+    background: #d7d7d7;
+    transition: background-color 0.2s ease;
+}
+
+.switch span::after{
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease;
+}
+
+.switch input:checked + span{
+    background: #2E7D32;
+}
+
+.switch input:checked + span::after{
+    transform: translateX(18px);
+}
+
+/* ===== TOTAL ===== */
+
+.total-box{
+    background: #fff8e8;
+    border: 1px solid #f0dba9;
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 12px;
+}
+
+.fila{
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+    color: #7c5b43;
+    font-size: 18px;
+}
+
+.total{
+    color: #ff8c00;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 0;
+}
+
+/* ===== BOTON ===== */
+
+.btn-reserva{
+    display: block;
+    width: 100%;
+    margin-top: 14px;
+    border: none;
+    padding: 13px;
+    border-radius: 10px;
+    background: #ff9800;
+    color: white;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-reserva:hover{
+    background: #f28c00;
+    transform: translateY(-1px);
+}
+
+.btn-reserva:disabled{
+    cursor: not-allowed;
+    opacity: 0.6;
+    transform: none;
+}
+
+.reserva-mensaje{
+    margin-top: 12px;
+    padding: 11px 12px;
+    border-radius: 10px;
+    background: #eef7ef;
+    color: #2E7D32;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.reserva-mensaje.error{
+    background: #fff4e5;
+    color: #c56a00;
+}
+
+@media (max-width: 900px){
+    .tour-section{
+        grid-template-columns: 1fr;
+    }
+
+    .reserva-card{
+        position: static;
+    }
+}
+
+@media (max-width: 640px){
+    .tour-meta,
+    .incluye-grid{
+        grid-template-columns: 1fr;
+    }
+
+    .tour-meta{
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .card,
+    .reserva-card{
+        padding: 16px;
+    }
+
+    .habitacion,
+    .reserva-card .transporte-card{
+        align-items: flex-start;
+    }
+
+    .reserva-card .transporte-card{
+        flex-direction: column;
+    }
+
+    .switch{
+        align-self: flex-end;
+    }
+}

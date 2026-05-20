@@ -95,6 +95,12 @@
 
         botonesDetalle.forEach((boton, index) => {
             boton.addEventListener("click", function (event) {
+                const href = boton.getAttribute("href");
+
+                if (href && href !== "#") {
+                    return;
+                }
+
                 event.preventDefault();
                 mostrarSeccionDetalle(index);
             });

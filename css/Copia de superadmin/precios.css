@@ -1,0 +1,546 @@
+/* ========================= */
+/* RESET */
+/* ========================= */
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f7f4ea;
+    color: #333;
+
+    overflow-x: hidden;
+}
+
+
+/* ========================= */
+/* LAYOUT */
+/* ========================= */
+
+.admin-container{
+    display: flex;
+    min-height: 100vh;
+}
+
+
+/* ========================= */
+/* SIDEBAR */
+/* ========================= */
+
+.sidebar{
+    width: 285px;
+    height: 100vh;
+
+    background: #ffffff;
+
+    border-right: 1px solid #ececec;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    overflow-y: auto;
+}
+
+
+/* TOP */
+
+.sidebar-top{
+    padding: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo{
+    width: 65px;
+}
+
+.menu-btn{
+    border: none;
+    background: transparent;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    color: #8b6b61;
+}
+
+
+/* ========================= */
+/* USER */
+/* ========================= */
+
+.user-info{
+    padding: 25px 20px;
+
+    border-top: 1px solid #f0f0f0;
+    border-bottom: 1px solid #f0f0f0;
+
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+}
+
+.avatar{
+    width: 50px;
+    height: 50px;
+
+    border-radius: 50%;
+
+    background: #f4a300;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: bold;
+}
+
+.user-text h3{
+    color: #2f7d32;
+
+    font-size: 20px;
+
+    margin-bottom: 5px;
+}
+
+.user-text span{
+    background: #2f7d32;
+    color: white;
+
+    padding: 5px 12px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+}
+
+
+/* ========================= */
+/* MENU */
+/* ========================= */
+
+.sidebar-menu{
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 14px;
+}
+
+.sidebar-menu a{
+    text-decoration: none;
+
+    color: #8b6b61;
+
+    padding: 18px 18px;
+
+    border-radius: 20px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+
+    font-size: 18px;
+    font-weight: 500;
+
+    transition: 0.3s;
+}
+
+.sidebar-menu a:hover{
+    background: #f7f7f7;
+}
+
+
+/* ACTIVE MENU */
+
+.sidebar-menu a.active{
+    background: linear-gradient(
+        90deg,
+        #2f8f3b,
+        #4caf50
+    );
+
+    color: white;
+
+    font-weight: 700;
+
+    border-radius: 24px;
+
+    box-shadow: 0 8px 18px rgba(76, 175, 80, 0.25);
+}
+
+.sidebar-menu a.active i{
+    color: white;
+}
+
+
+/* ICONS */
+
+.sidebar-menu i{
+    font-size: 22px;
+}
+
+
+/* ========================= */
+/* LOGOUT */
+/* ========================= */
+
+.logout{
+    padding: 20px;
+}
+
+.logout a{
+    text-decoration: none;
+
+    color: red;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: 18px;
+}
+.main-content{
+    width: calc(100% - 285px);
+
+    margin-left: 285px;
+
+    padding: 36px;
+}
+.prices-header{
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 24px;
+
+    margin-bottom: 28px;
+}
+
+.prices-title h1{
+    font-size: 40px;
+
+    font-weight: 800;
+
+    color: #2f7d32;
+
+    line-height: 1.1;
+
+    margin-bottom: 10px;
+}
+
+.prices-title p{
+    font-size: 18px;
+
+    color: #8b6b61;
+}
+
+/* BOTÓN SOLO VISUALIZACIÓN */
+
+.view-only-badge{
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 18px 34px;
+
+    border: 2px solid #f4c27b;
+
+    border-radius: 24px;
+
+    background: #fff4e6;
+
+    color: #f39200;
+
+    font-size: 20px;
+
+    font-weight: 500;
+
+    white-space: nowrap;
+
+    user-select: none;
+
+    cursor: default;
+}
+
+
+
+
+
+
+/* =========================
+   CONTAINER
+========================= */
+
+.prices-container{
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 28px;
+
+    margin-top: 28px;
+}
+
+/* =========================
+   TOUR CARD
+========================= */
+
+.tour-price-card{
+    background: #ffffff;
+
+    border-radius: 28px;
+
+    padding: 28px;
+
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+/* =========================
+   TOUR HEADER
+========================= */
+
+.tour-header{
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+    margin-bottom: 26px;
+}
+
+.tour-icon{
+    width: 56px;
+
+    height: 56px;
+
+    border-radius: 18px;
+
+    background: linear-gradient(
+        135deg,
+        #2f7d32,
+        #46a548
+    );
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: white;
+
+    font-size: 18px;
+}
+
+.tour-header-info h2{
+    font-size: 18px;
+
+    font-weight: 800;
+
+    color: #2f7d32;
+
+    margin-bottom: 4px;
+}
+
+.tour-header-info p{
+    font-size: 18px;
+
+    color: #8b6b61;
+}
+
+/* =========================
+   GRID
+========================= */
+
+.accommodation-grid{
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+}
+
+/* =========================
+   ACCOMMODATION CARD
+========================= */
+
+.accommodation-card{
+    background: #fdf7e8;
+
+    border: 3px solid #c8d9b3;
+
+    border-radius: 24px;
+
+    padding: 24px;
+}
+
+/* =========================
+   ROOM HEADER
+========================= */
+
+.room-header{
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    margin-bottom: 20px;
+}
+
+.room-icon{
+    width: 48px;
+
+    height: 48px;
+
+    border-radius: 14px;
+
+    background: linear-gradient(
+        135deg,
+        #2f7d32,
+        #46a548
+    );
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: white;
+
+    font-size: 24px;
+}
+
+.room-header h3{
+    font-size: 20px;
+
+    font-weight: 800;
+
+    color: #2f7d32;
+
+    margin-bottom: 4px;
+}
+
+.room-header span{
+    font-size: 16px;
+
+    color: #8b6b61;
+}
+
+/* =========================
+   PRICE BOX
+========================= */
+
+.price-box{
+    background: #ffffff;
+
+    border: 2px solid #ece7e3;
+
+    border-radius: 18px;
+
+    padding: 16px;
+
+    margin-bottom: 16px;
+}
+
+.transport-box{
+    border: 2px solid #ffe0bf;
+}
+
+/* =========================
+   LABEL
+========================= */
+
+.price-label{
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 12px;
+}
+
+.price-mini-icon{
+    width: 28px;
+
+    height: 28px;
+
+    border-radius: 8px;
+
+    background: #f4efeb;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: #9b7b6d;
+
+    font-size: 18px;
+}
+
+.transport-icon{
+    color: #ff9800;
+}
+
+.price-label span{
+    font-size: 18px;
+
+    font-weight: 700;
+
+    color: #9b7b6d;
+}
+
+/* =========================
+   PRICE
+========================= */
+
+.price-box h4{
+    font-size: 34px;
+
+    font-weight: 900;
+
+    color: #2f7d32;
+}
+
+.transport-price{
+    color: #ff9800 !important;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width: 1100px){
+
+    .accommodation-grid{
+        grid-template-columns: 1fr;
+    }
+
+}

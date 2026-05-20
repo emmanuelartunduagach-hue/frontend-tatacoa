@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reserva - Tatacoa Verde</title>
+     <link rel="icon" href="assets/img/logo.png">
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/reserva.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- FUENTE -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+                <div class="logo">
+                    <img src="assets/img/logo.png" alt="Tatacoa Verde">
+                </div>
+                <nav class="nav-links">
+                    <a href="index.html" class="nav-item">
+                        <i class="fa-solid fa-house"></i>
+                        Inicio
+                    </a>
+                    <a href="#" class="nav-item">
+                        <i class="fa-regular fa-star"></i>
+                        Opiniones
+                    </a>
+                    <a href="login.html" class="btn">
+                        <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                        Acceder
+                    </a>
+                </nav>
+            </header>
+
+    <!-- CONTENIDO -->
+    <section class="reserva-page">
+
+        <h1>Completa tu Reserva</h1>
+
+        <div class="reserva-container">
+
+            <!-- FORMULARIO -->
+            <div class="form-card">
+
+                <h2>Información del Viajero</h2>
+
+                <form id="formReserva" novalidate>
+
+                    <div class="input-group">
+                        <label>
+                            <i class="fa-regular fa-user"></i>
+                            Nombre Completo *
+                        </label>
+
+                        <input type="text" id="nombre" placeholder="Juan Pérez" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>
+                            <i class="fa-regular fa-envelope"></i>
+                            Correo Electrónico *
+                        </label>
+
+                        <input type="email" id="correo" placeholder="juan@ejemplo.com" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>
+                            <i class="fa-solid fa-phone"></i>
+                            Teléfono *
+                        </label>
+
+                        <input type="tel" id="telefono" placeholder="+57 300 123 4567" required>
+                    </div>
+
+                    <!-- GRID -->
+                    <div class="doble-grid">
+
+                        <div class="input-group">
+                            <label>
+                                <i class="fa-regular fa-calendar"></i>
+                                Fecha del Tour *
+                            </label>
+
+                            <input type="date" id="fechaTour" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label>
+                                <i class="fa-solid fa-users"></i>
+                                Personas *
+                            </label>
+
+                            <input type="number" id="personasReserva" value="2" min="1" max="10" required>
+                        </div>
+
+                    </div>
+
+                    <div class="input-group">
+                        <label>
+                            Solicitudes Especiales (Opcional)
+                        </label>
+
+                        <textarea id="solicitudes" placeholder="Dietas especiales, necesidades médicas, etc."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-confirmar">
+                        Confirmar Reserva
+                    </button>
+
+                    <p class="nota">
+                        * Campos obligatorios
+                    </p>
+
+                </form>
+
+            </div>
+
+            <!-- RESUMEN -->
+            <div class="resumen-card">
+
+                <h2>Resumen del Viaje</h2>
+
+                <img src="assets/img/foto3.png" alt="Atardecer en la Tatacoa" id="tourImagen">
+
+                <h3 id="tourTitulo">Atardecer Mágico</h3>
+
+                <div class="info-tour">
+                    <span>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span id="tourUbicacion">Mirador Principal</span>
+                    </span>
+
+                    <span>
+                        <i class="fa-regular fa-calendar"></i>
+                        <span id="tourDuracion">Medio día</span>
+                    </span>
+                </div>
+
+                <!-- TOTAL -->
+                <div class="precio-box">
+
+                    <div class="fila">
+                        <span>Precio por persona</span>
+                        <strong id="precioPersona">$150.000</strong>
+                    </div>
+
+                    <div class="fila">
+                        <span>Número de personas</span>
+                        <strong id="resumenPersonas">2</strong>
+                    </div>
+
+                    <hr>
+
+                    <div class="fila total">
+                        <span>Total</span>
+                        <strong id="resumenTotal">$300.000</strong>
+                    </div>
+
+                </div>
+
+                <!-- BENEFICIOS -->
+                <div class="beneficios">
+
+                    <p>✓ Cancelación gratuita hasta 24h antes</p>
+
+                    <p>✓ Confirmación inmediata por email</p>
+
+                    <p>✓ Pago seguro protegido</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <script src="js/reserva.js"></script>
+</body>
+</html>

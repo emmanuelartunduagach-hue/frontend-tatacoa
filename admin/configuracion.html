@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Configuración</title>
+        <link rel="icon" href="/assets/img/logo.png">
+        <link rel="stylesheet" href="../css/configuracion.css">
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+            >
+    </head>
+    <body>
+
+        <div class="admin-container">
+            <aside class="sidebar">
+                <div>
+                    <div class="sidebar-top">
+
+                        <img
+                            src="../assets/img/logo.png"
+                            alt="Logo"
+                            class="logo"
+                        >
+
+                        <button class="menu-btn" id="toggleSidebar">
+                            <i class="fa-solid fa-bars"></i>
+                        </button>
+
+                    </div>
+                    <div class="user-info">
+
+                        <div class="avatar">
+                            M
+                        </div>
+
+                        <div class="user-text">
+                            <h3>María Gerente</h3>
+                            <span>Administrador</span>
+                        </div>
+
+                    </div>
+                    <!-- MENU -->
+                    <nav class="sidebar-menu">
+
+                        <a href="dashboard.html">
+
+                            <i class="fa-solid fa-table-columns"></i>
+
+                            <span>Dashboard</span>
+
+                        </a>
+                        <a
+                            href="reservas.html"
+                           
+                        >
+                            <i class="fa-regular fa-calendar"></i>
+                            <span>Gestión de Reservas</span>
+
+                        </a>
+                        <a href="guias.html">
+                            <i class="fa-solid fa-users"></i>
+                            <span>Gestión de Guías</span>
+
+                        </a>
+                        <a href="disponibilidad.html">
+
+                            <i class="fa-regular fa-clock"></i>
+
+                            <span>Disponibilidad</span>
+
+                        </a>
+                        <a href="precios.html">
+                            <i class="fa-solid fa-dollar-sign"></i>
+                            <span>Precios y Acomodaciones</span>
+
+                        </a>
+                        <a href="configuracion.html" class="active">
+                            
+                            <i class="fa-solid fa-gear"></i>
+                            <span>Configuración</span>
+
+                        </a>
+                    </nav>
+
+                </div>
+                <!-- LOGOUT -->
+                <div class="logout">
+
+                    <a href="/index.html">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        <span>Cerrar Sesión</span>
+                    </a>
+
+                </div>
+
+            </aside>
+            <main class="main-content">
+                <section class="guides-header">
+
+                    <div class="guides-title">
+
+                        <h1>Configuración</h1>
+
+                        <p>
+                           Administra la configuración general del sistema
+                        </p>
+                    </div>
+                </section>
+                <section class="settings-card">
+
+                    <!-- HEADER -->
+
+                    <div class="settings-header">
+
+                        <i class="fa-solid fa-globe"></i>
+
+                        <h2>Configuración General</h2>
+
+                    </div>
+
+                    <!-- FORM -->
+
+                    <form class="settings-form">
+
+                        <!-- FILA 1 -->
+
+                        <div class="settings-row">
+
+                            <!-- NOMBRE -->
+
+                            <div class="settings-group">
+
+                                <label>
+                                    Nombre del Sitio
+                                </label>
+
+                                <input
+                                    type="text"
+                                    value="Desierto de la Tatacoa"
+                                />
+
+                            </div>
+
+                            <!-- EMAIL -->
+
+                            <div class="settings-group">
+
+                                <label>
+                                    Email de Contacto
+                                </label>
+
+                                <input
+                                    type="email"
+                                    value="contacto@tatacoa.com"
+                                />
+
+                            </div>
+
+                        </div>
+
+                        <!-- FILA 2 -->
+
+                        <div class="settings-row">
+
+                            <!-- TELEFONO -->
+
+                            <div class="settings-group">
+
+                                <label>
+                                    Teléfono de Contacto
+                                </label>
+
+                                <input
+                                    type="text"
+                                    value="+57 300 123 4567"
+                                />
+
+                            </div>
+
+                            <!-- WHATSAPP -->
+
+                            <div class="settings-group">
+
+                                <label>
+                                    WhatsApp para Pagos
+                                </label>
+
+                                <input
+                                    type="text"
+                                    value="+57 300 123 4567"
+                                />
+
+                            </div>
+
+                        </div>
+
+                        <!-- FILA 3 -->
+
+                        <div class="settings-row">
+
+                            <!-- MONEDA -->
+
+                            <div class="settings-group">
+
+                                <label>
+                                    Moneda Predeterminada
+                                </label>
+
+                                <select>
+
+                                    <option>
+                                        COP - Peso Colombiano
+                                    </option>
+
+                                    <option>
+                                        USD - Dólar
+                                    </option>
+
+                                    <option>
+                                        EUR - Euro
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <!-- IMPUESTO -->
+
+                            <div class="settings-group">
+
+                                <label>
+                                    Tasa de Impuesto (%)
+                                </label>
+
+                                <input
+                                    type="number"
+                                    value="19"
+                                />
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <section class="notifications-card">
+
+                    <!-- HEADER -->
+
+                    <div class="notifications-header">
+
+                        <i class="fa-regular fa-bell"></i>
+
+                        <h2>Notificaciones</h2>
+
+                    </div>
+
+                    <!-- ITEMS -->
+
+                    <div class="notification-item">
+
+                        <div class="notification-info">
+
+                            <h3>
+                                Confirmar Reservas Automáticamente
+                            </h3>
+
+                            <p>
+                                Las nuevas reservas se confirman sin revisión manual
+                            </p>
+
+                        </div>
+
+                        <label class="notification-check">
+
+                            <input
+                                type="checkbox"
+                                checked
+                            >
+
+                            <span class="custom-check">
+                                <i class="fa-solid fa-check"></i>
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                    <!-- ITEM -->
+
+                    <div class="notification-item">
+
+                        <div class="notification-info">
+
+                            <h3>
+                                Notificaciones por Email
+                            </h3>
+
+                            <p>
+                                Recibe notificaciones de nuevas reservas por correo
+                            </p>
+
+                        </div>
+
+                        <label class="notification-check">
+
+                            <input
+                                type="checkbox"
+                                checked
+                            >
+
+                            <span class="custom-check">
+                                <i class="fa-solid fa-check"></i>
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                    <!-- ITEM -->
+
+                    <div class="notification-item">
+
+                        <div class="notification-info">
+
+                            <h3>
+                                Notificaciones por WhatsApp
+                            </h3>
+
+                            <p>
+                                Recibe alertas de reservas por WhatsApp
+                            </p>
+
+                        </div>
+
+                        <label class="notification-check">
+
+                            <input
+                                type="checkbox"
+                                checked
+                            >
+
+                            <span class="custom-check">
+                                <i class="fa-solid fa-check"></i>
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                </section>
+                <section class="user-settings-card">
+
+                    <!-- HEADER -->
+
+                    <div class="user-settings-header">
+
+                        <i class="fa-regular fa-user"></i>
+
+                        <h2>Información del Usuario</h2>
+
+                    </div>
+
+                    <!-- INFO BOX -->
+
+                    <div class="user-info-box">
+
+                        <!-- LEFT -->
+
+                        <div class="user-info-left">
+
+                            <!-- NOMBRE -->
+
+                            <div class="user-info-group">
+
+                                <span class="user-label">
+                                    Nombre
+                                </span>
+
+                                <h3 class="user-name">
+                                    María Gerente
+                                </h3>
+
+                            </div>
+
+                            <!-- ROL -->
+
+                            <div class="user-info-group">
+
+                                <span class="user-label">
+                                    Rol
+                                </span>
+
+                                <div class="role-badge">
+                                    Administrador
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- RIGHT -->
+
+                        <div class="user-info-right">
+
+                            <div class="user-info-group">
+
+                                <span class="user-label">
+                                    Email
+                                </span>
+
+                                <h3 class="user-email">
+                                    admin@tatacoa.com
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- BOTON -->
+
+                <div class="settings-actions">
+
+                    <button class="btn-save-settings">
+
+                        <i class="fa-regular fa-floppy-disk"></i>
+
+                        Guardar Configuración
+
+                    </button>
+
+                </div>
+            </main>
+       </div>
+
+    </body>
+</html>
