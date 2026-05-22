@@ -1,43 +1,45 @@
 <!DOCTYPE html>
 <html lang="es">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Tatacoa Verde</title>
-        <link rel="stylesheet" href="css/styles.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-        <script src="js/opiniones.js" defer></script>
-    </head>
-    <body>
-        <!-- barra de navegación -->
-        <header class="navbar">
-            <div class="logo">
-                <img src="assets/img/logo.png" alt="Tatacoa Verde">
-            </div>
-            <nav class="nav-links">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tatacoa Verde - Opiniones</title>
+    <link rel="icon" href="assets/img/logo.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/opiniones.css">
+    <link rel="stylesheet" href="css/alerts.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="js/alerts.js" defer></script>
+    <script src="js/layouts/navbar.js" defer></script>
+    <script src="js/opiniones.js" defer></script>
+</head>
+<body>
+    <!-- Barra de navegación -->
+    <header class="navbar">
+        <div class="logo">
+            <a href="index.html"><img src="assets/img/logo.png" alt="Tatacoa Verde"></a>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html" class="nav-item">
+                <i class="fa-solid fa-house"></i>
+                <span class="nav-text">Inicio</span>
+            </a>
 
-                <a href="index.html" class="nav-item">
-                    <i class="fa-solid fa-house"></i>
-                    Inicio
-                </a>
+            <a href="opiniones.html" class="nav-item active">
+                <i class="fa-regular fa-star"></i>
+                <span class="nav-text">Opiniones</span>
+            </a>
 
-                <a href="opiniones.html" class="nav-item active">
-                    <i class="fa-regular fa-star"></i>
-                    Opiniones
-                </a>
+            <a href="login.html" class="btn">
+                <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                <span class="nav-text">Acceder</span>
+            </a>
+        </nav>
+    </header>
 
-                <a href="login.html" class="btn">
-                    <i class="fa-solid fa-arrow-right-to-bracket"></i>
-                    Acceder
-                </a>
-
-            </nav>
-        </header>
-
-        <section class="reviews-section">
-            <div id="reviews-container"></div>
-        </section>
-        
-    </body>
-
+    <!-- Contenedor dinámico de opiniones -->
+    <section class="reviews-section">
+        <div id="reviews-container"></div>
+    </section>
+</body>
 </html>

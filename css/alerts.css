@@ -1,0 +1,88 @@
+/* ALERTAS - componente reutilizable
+   Este archivo contiene el estilo de las alertas globales.
+   Se usa en login y en la página de opiniones.
+*/
+/* CONTENEDOR DE NOTIFICACIONES */
+#global-alert-root {
+    position: fixed;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(92vw, 560px);
+    z-index: 2200;
+    pointer-events: none;
+}
+
+#global-alert-root .alerta {
+    pointer-events: auto;
+}
+
+/* TARJETA DE NOTIFICACIÓN */
+.alerta {
+    width: 100%;
+    padding: 16px 18px;
+    margin-bottom: 22px;
+    border-radius: 14px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+    transition: opacity 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.alerta.alerta--visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* TIPOS */
+.alerta.success,
+.alerta.notification--success {
+    background: #e5f7e7;
+    color: #238636;
+    border: 1px solid #9ad7a0;
+}
+
+.alerta.error,
+.alerta.notification--error {
+    background: #ffe7e7;
+    color: #c62828;
+    border: 1px solid #f1a4a4;
+}
+
+.alerta.warning,
+.alerta.notification--warning {
+    background: #fff4e5;
+    color: #b26a00;
+    border: 1px solid #f4c27a;
+}
+
+.alerta.info,
+.alerta.notification--info {
+    background: #e7f1ff;
+    color: #1d5fbf;
+    border: 1px solid #9dbce8;
+}
+
+/* TOAST/NOTIFICATION MODERNA */
+.notification {
+    position: relative;
+    overflow: hidden;
+}
+
+.notification::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: currentColor;
+    opacity: 0.35;
+}
+
+@media (max-width: 768px) {
+    #global-alert-root {
+        top: 12px;
+        width: min(94vw, 560px);
+    }
+}

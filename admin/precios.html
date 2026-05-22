@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Precios y Acomodaciones</title>
+        <link rel="icon" href="/assets/img/logo.png">
+        <link rel="stylesheet" href="../css/precios.css">
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+            >
+    </head>
+    <body>
+
+        <div class="admin-container">
+            <aside class="sidebar">
+                <div>
+                    <div class="sidebar-top">
+
+                        <img
+                            src="../assets/img/logo.png"
+                            alt="Logo"
+                            class="logo"
+                        >
+
+                        <button class="menu-btn" id="toggleSidebar">
+                            <i class="fa-solid fa-bars"></i>
+                        </button>
+
+                    </div>
+                    <div class="user-info">
+
+                        <div class="avatar">
+                            M
+                        </div>
+
+                        <div class="user-text">
+                            <h3>María Gerente</h3>
+                            <span>Administrador</span>
+                        </div>
+
+                    </div>
+                    <!-- MENU -->
+                    <nav class="sidebar-menu">
+
+                        <a href="dashboard.html">
+                            <i class="fa-solid fa-table-columns"></i>
+                            <span>Dashboard</span>
+                        </a>
+
+                        <a href="reservas.html">
+                            <i class="fa-regular fa-calendar"></i>
+                            <span>Gestion de Reservas</span>
+                        </a>
+
+                        <a href="guias.html">
+                            <i class="fa-solid fa-users"></i>
+                            <span>Gestión de Guías</span>
+                        </a>
+
+                        <a href="disponibilidad.html">
+                            <i class="fa-regular fa-clock"></i>
+                            <span>Disponibilidad</span>
+                        </a>
+
+                        <a href="precios.html" class="active">
+                            <i class="fa-solid fa-dollar-sign"></i>
+                            <span>Precios y Acomodaciones</span>
+                        </a>
+
+                        <a href="configuracion.html">
+                            <i class="fa-solid fa-gear"></i>
+                            <span>Configuración</span>
+                        </a>
+
+                    </nav>
+
+                </div>
+                <!-- LOGOUT -->
+                <div class="logout">
+
+                    <a href="../index.html">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        <span>Cerrar Sesión</span>
+                    </a>
+
+                </div>
+
+            </aside>
+            <main class="main-content">
+                <section class="prices-header">
+
+                    <div class="prices-title">
+
+                        <h1>Gestión de Precios y Acomodaciones</h1>
+
+                        <p>
+                            Administra las opciones de reserva y precios para cada tour
+                        </p>
+
+                    </div>
+
+                    <div class="view-only-badge">
+                        Solo visualización
+                    </div>
+
+                </section>
+                <section class="prices-container">
+
+                    <!-- TOUR CARD -->
+
+                    <div class="tour-price-card">
+
+                        <!-- TOUR HEADER -->
+
+                        <div class="tour-header">
+
+                            <div class="tour-icon">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+
+                            <div class="tour-header-info">
+
+                                <h2>Desierto Rojo - Tour Completo</h2>
+
+                                <p>Tatacoa Roja • 2 días</p>
+
+                            </div>
+
+                        </div>
+
+                        <!-- ACCOMMODATIONS -->
+
+                        <div class="accommodation-grid">
+
+                            <!-- HABITACIÓN PAREJA -->
+
+                            <div class="accommodation-card">
+
+                                <div class="room-header">
+
+                                    <div class="room-icon">
+                                        <i class="fa-solid fa-house"></i>
+                                    </div>
+
+                                    <div>
+
+                                        <h3>Habitación Pareja</h3>
+
+                                        <span>Activa</span>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- SIN TRANSPORTE -->
+
+                                <div class="price-box">
+
+                                    <div class="price-label">
+
+                                        <div class="price-mini-icon">
+                                            <i class="fa-solid fa-dollar-sign"></i>
+                                        </div>
+
+                                        <span>Sin transporte</span>
+
+                                    </div>
+
+                                    <h4>$50,000</h4>
+
+                                </div>
+
+                                <!-- CON TRANSPORTE -->
+
+                                <div class="price-box transport-box">
+
+                                    <div class="price-label">
+
+                                        <div class="price-mini-icon transport-icon">
+                                            <i class="fa-solid fa-car-side"></i>
+                                        </div>
+
+                                        <span>Con transporte</span>
+
+                                    </div>
+
+                                    <h4 class="transport-price">
+                                        $80,000
+                                    </h4>
+
+                                </div>
+
+                            </div>
+
+                            <!-- HABITACIÓN MÚLTIPLE -->
+
+                            <div class="accommodation-card">
+
+                                <div class="room-header">
+
+                                    <div class="room-icon">
+                                        <i class="fa-solid fa-house"></i>
+                                    </div>
+
+                                    <div>
+
+                                        <h3>Habitación Múltiple</h3>
+
+                                        <span>Activa</span>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- SIN TRANSPORTE -->
+
+                                <div class="price-box">
+
+                                    <div class="price-label">
+
+                                        <div class="price-mini-icon">
+                                            <i class="fa-solid fa-dollar-sign"></i>
+                                        </div>
+
+                                        <span>Sin transporte</span>
+
+                                    </div>
+
+                                    <h4>$30,000</h4>
+
+                                </div>
+
+                                <!-- CON TRANSPORTE -->
+
+                                <div class="price-box transport-box">
+
+                                    <div class="price-label">
+
+                                        <div class="price-mini-icon transport-icon">
+                                            <i class="fa-solid fa-car-side"></i>
+                                        </div>
+
+                                        <span>Con transporte</span>
+
+                                    </div>
+
+                                    <h4 class="transport-price">
+                                        $60,000
+                                    </h4>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- SEGUNDO TOUR -->
+
+                    <div class="tour-price-card">
+
+                        <div class="tour-header">
+
+                            <div class="tour-icon">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+
+                            <div class="tour-header-info">
+
+                                <h2>Aventura en Cactus</h2>
+
+                                <p>Valle de Cactus • 1 día</p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="accommodation-grid">
+
+                            <!-- PAREJA -->
+
+                            <div class="accommodation-card">
+
+                                <div class="room-header">
+
+                                    <div class="room-icon">
+                                        <i class="fa-solid fa-house"></i>
+                                    </div>
+
+                                    <div>
+
+                                        <h3>Habitación Pareja</h3>
+
+                                        <span>Activa</span>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="price-box">
+
+                                    <div class="price-label">
+
+                                        <div class="price-mini-icon">
+                                            <i class="fa-solid fa-dollar-sign"></i>
+                                        </div>
+
+                                        <span>Sin transporte</span>
+
+                                    </div>
+
+                                    <h4>$40,000</h4>
+
+                                </div>
+
+                                <div class="price-box transport-box">
+
+                                    <div class="price-label">
+
+                                        <div class="price-mini-icon transport-icon">
+                                            <i class="fa-solid fa-car-side"></i>
+                                        </div>
+
+                                        <span>Con transporte</span>
+
+                                    </div>
+
+                                    <h4 class="transport-price">
+                                        $70,000
+                                    </h4>
+
+                                </div>
+
+                            </div>
+
+                            <!-- MULTIPLE -->
+
+                            <div class="accommodation-card">
+
+                                <div class="room-header">
+
+                                    <div class="room-icon">
+                                        <i class="fa-solid fa-house"></i>
+                                    </div>
+
+                                    <div>
+
+                                        <h3>Habitación Múltiple</h3>
+
+                                        <span>Activa</span>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="price-box">
+
+                                    <div class="price-label">
+
+                                        <div class="price-mini-icon">
+                                            <i class="fa-solid fa-dollar-sign"></i>
+                                        </div>
+
+                                        <span>Sin transporte</span>
+
+                                    </div>
+
+                                    <h4>$25,000</h4>
+
+                                </div>
+
+                                <div class="price-box transport-box">
+
+                                    <div class="price-label">
+
+                                        <div class="price-mini-icon transport-icon">
+                                            <i class="fa-solid fa-car-side"></i>
+                                        </div>
+
+                                        <span>Con transporte</span>
+
+                                    </div>
+
+                                    <h4 class="transport-price">
+                                        $55,000
+                                    </h4>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- TERCER TOUR -->
+
+                    <div class="tour-price-card">
+
+                        <div class="tour-header">
+
+                            <div class="tour-icon">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+
+                            <div class="tour-header-info">
+
+                                <h2>Atardecer Mágico</h2>
+
+                                <p>Mirador Principal • Medio día</p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="accommodation-grid">
+
+                            <!-- PAREJA -->
+
+                            <div class="accommodation-card">
+
+                                <div class="room-header">
+
+                                    <div class="room-icon">
+                                        <i class="fa-solid fa-house"></i>
+                                    </div>
+
+                                    <div>
+
+                                        <h3>Habitación Pareja</h3>
+
+                                        <span>Activa</span>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="price-box">
+
+                                    <div class="price-label">
+
+                                        <div class="price-mini-icon">
+                                            <i class="fa-solid fa-dollar-sign"></i>
+                                        </div>
+
+                                        <span>Sin transporte</span>
+
+                                    </div>
+
+                                    <h4>$35,000</h4>
+
+                                </div>
+
+                                <div class="price-box transport-box">
+
+                                    <div class="price-label">
+
+                                        <div class="price-mini-icon transport-icon">
+                                            <i class="fa-solid fa-car-side"></i>
+                                        </div>
+
+                                        <span>Con transporte</span>
+
+                                    </div>
+
+                                    <h4 class="transport-price">
+                                        $65,000
+                                    </h4>
+
+                                </div>
+
+                            </div>
+
+                            <!-- MULTIPLE -->
+
+                            <div class="accommodation-card">
+
+                                <div class="room-header">
+
+                                    <div class="room-icon">
+                                        <i class="fa-solid fa-house"></i>
+                                    </div>
+
+                                    <div>
+
+                                        <h3>Habitación Múltiple</h3>
+
+                                        <span>Activa</span>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="price-box">
+
+                                    <div class="price-label">
+
+                                        <div class="price-mini-icon">
+                                            <i class="fa-solid fa-dollar-sign"></i>
+                                        </div>
+
+                                        <span>Sin transporte</span>
+
+                                    </div>
+
+                                    <h4>$20,000</h4>
+
+                                </div>
+
+                                <div class="price-box transport-box">
+
+                                    <div class="price-label">
+
+                                        <div class="price-mini-icon transport-icon">
+                                            <i class="fa-solid fa-car-side"></i>
+                                        </div>
+
+                                        <span>Con transporte</span>
+
+                                    </div>
+
+                                    <h4 class="transport-price">
+                                        $50,000
+                                    </h4>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+            </main>
+       </div>
+
+    </body>
+</html>

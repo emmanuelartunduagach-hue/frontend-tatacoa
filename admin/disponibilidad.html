@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Disponibilidad</title>
+        <link rel="icon" href="/assets/img/logo.png">
+        <link rel="stylesheet" href="../css/disponibilidad.css">
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+            >
+    </head>
+    <body>
+
+        <div class="admin-container">
+            <aside class="sidebar">
+                <div>
+                    <div class="sidebar-top">
+
+                        <img
+                            src="../assets/img/logo.png"
+                            alt="Logo"
+                            class="logo"
+                        >
+
+                        <button class="menu-btn" id="toggleSidebar">
+                            <i class="fa-solid fa-bars"></i>
+                        </button>
+
+                    </div>
+                    <div class="user-info">
+
+                        <div class="avatar">
+                            M
+                        </div>
+
+                        <div class="user-text">
+                            <h3>María Gerente</h3>
+                            <span>Administrador</span>
+                        </div>
+
+                    </div>
+                    <!-- MENU -->
+                    <nav class="sidebar-menu">
+
+                        <a href="dashboard.html">
+
+                            <i class="fa-solid fa-table-columns"></i>
+
+                            <span>Dashboard</span>
+
+                        </a>
+                        <a
+                            href="reservas.html"
+                           
+                        >
+                            <i class="fa-regular fa-calendar"></i>
+                            <span>Gestión de Reservas</span>
+
+                        </a>
+                        <a href="guias.html">
+                            <i class="fa-solid fa-users"></i>
+                            <span>Gestión de Guías</span>
+
+                        </a>
+                        <a href="disponibilidad.html"class="active">
+
+                            <i class="fa-regular fa-clock"></i>
+
+                            <span>Disponibilidad</span>
+
+                        </a>
+                        <a href="precios.html">
+                            <i class="fa-solid fa-dollar-sign"></i>
+                            <span>Precios y Acomodaciones</span>
+
+                        </a>
+                        <a href="configuracion.html">
+                            
+                            <i class="fa-solid fa-gear"></i>
+                            <span>Configuración</span>
+
+                        </a>
+                    </nav>
+
+                </div>
+                <!-- LOGOUT -->
+                <div class="logout">
+
+                    <a href="../index.html">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        <span>Cerrar Sesión</span>
+                    </a>
+
+                </div>
+
+            </aside>
+            <main class="main-content">
+                <section class="guides-header">
+
+                    <div class="guides-title">
+
+                        <h1>Disponibilidad</h1>
+
+                        <p>
+                            Administra los cupos disponibles para cada tour
+                        </p>
+                    </div>
+                   <a href="nueva_disponibilidad.html" class="btn-new-guide">
+                        <i class="fa-solid fa-plus"></i>
+                        Agregar disponibilidad
+                    </a>
+                </section>
+                <div class="tour-filter-card">
+
+                <h3>Filtrar por Tour</h3>
+
+                <div class="custom-select">
+
+                    <button class="select-btn" onclick="toggleDropdown()">
+
+                        <span id="selected-tour">
+                            Todos los tours
+                        </span>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                    <div class="select-dropdown" id="tourDropdown">
+
+                        <div class="select-option active-option">
+                            <i class="fa-solid fa-check"></i>
+                            Todos los tours
+                        </div>
+
+                        <div class="select-option">
+                            Desierto Rojo - Tour Completo
+                        </div>
+
+                        <div class="select-option">
+                            Aventura en Cactus
+                        </div>
+
+                        <div class="select-option">
+                            Atardecer Mágico
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+            <section class="availability-section">
+
+                <!-- HEADER -->
+
+                <div class="availability-header">
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                    <h2>Calendario de Disponibilidad</h2>
+
+                </div>
+
+                <!-- DAY BLOCK -->
+
+                <div class="calendar-day">
+
+                    <!-- DATE -->
+
+                    <div class="calendar-date">
+
+                        <div class="date-badge">
+                            vie, 24 abr 2026
+                        </div>
+
+                        <span>4 tours</span>
+
+                    </div>
+
+                    <!-- TOUR CARD -->
+
+                    <div class="tour-availability-card">
+
+                        <div class="tour-top">
+
+                            <div class="tour-info">
+
+                                <h3>Desierto Rojo - Tour Completo</h3>
+
+                            </div>
+
+                        <div class="tour-actions">
+
+                        <a href="edit_disponibilidad.html" class="btn-edit">
+                            <i class="fa-regular fa-pen-to-square"></i>
+                        </a>
+
+                        <button class="btn-delete">
+                            <i class="fa-regular fa-trash-can"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="tour-details">
+
+                    <div class="tour-cupos">
+
+                        <span class="label">
+                            Cupos
+                        </span>
+
+                        <strong>4 / 6</strong>
+
+                    </div>
+
+                    <div class="tour-guide">
+
+                        <span class="label">
+                            Guía
+                        </span>
+
+                        <strong>Pedro Sánchez</strong>
+
+                    </div>
+
+                </div>
+
+                <div class="progress-bar">
+
+                    <div class="progress-fill green-fill"></div>
+
+                </div>
+
+                <p class="availability-text">
+                    67% disponible
+                </p>
+
+                </div>
+
+                <!-- CARD 2 -->
+
+                <div class="tour-availability-card">
+
+                    <div class="tour-top">
+
+                        <div class="tour-info">
+
+                            <h3>Aventura en Cactus</h3>
+
+                        </div>
+
+                    <div class="tour-actions">
+
+                        <a href="edit_disponibilidad.html" class="btn-edit">
+                            <i class="fa-regular fa-pen-to-square"></i>
+                        </a>
+
+                        <button class="btn-delete">
+                            <i class="fa-regular fa-trash-can"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="tour-details">
+
+                    <div class="tour-cupos">
+
+                        <span class="label">
+                            Cupos
+                        </span>
+
+                        <strong>2 / 4</strong>
+
+                    </div>
+
+                    <div class="tour-guide">
+
+                        <span class="label">
+                            Guía
+                        </span>
+
+                        <strong>Carolina Méndez</strong>
+
+                    </div>
+
+                </div>
+
+                <div class="progress-bar">
+
+                    <div class="progress-fill yellow-fill fill-50"></div>
+
+                </div>
+
+                <p class="availability-text">
+                    50% disponible
+                </p>
+
+                </div>
+
+                <!-- CARD 3 -->
+
+                <div class="tour-availability-card">
+
+                    <div class="tour-top">
+
+                        <div class="tour-info">
+
+                            <h3>Atardecer Mágico</h3>
+
+                        </div>
+
+                        <div class="tour-actions">
+
+                            <a href="edit_disponibilidad.html" class="btn-edit">
+                                <i class="fa-regular fa-pen-to-square"></i>
+                            </a>
+
+                            <button class="btn-delete">
+                                <i class="fa-regular fa-trash-can"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="tour-details">
+
+                        <div class="tour-cupos">
+
+                            <span class="label">
+                                Cupos
+                            </span>
+
+                            <strong>3 / 8</strong>
+
+                        </div>
+
+                        <div class="tour-guide">
+
+                            <span class="label">
+                                Guía
+                            </span>
+
+                            <strong>Carolina Méndez</strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div class="progress-fill yellow-fill fill-38"></div>
+
+                    </div>
+
+                    <p class="availability-text">
+                        38% disponible
+                    </p>
+
+                </div>
+
+                <!-- CARD 4 -->
+
+                <div class="tour-availability-card">
+
+                    <div class="tour-top">
+
+                        <div class="tour-info">
+
+                            <h3>Ruta Astronómica</h3>
+
+                        </div>
+
+                        <div class="tour-actions">
+
+                            <a href="edit_disponibilidad.html" class="btn-edit">
+                                <i class="fa-regular fa-pen-to-square"></i>
+                            </a>
+
+                            <button class="btn-delete">
+                                <i class="fa-regular fa-trash-can"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="tour-details">
+
+                        <div class="tour-cupos">
+
+                            <span class="label">
+                                Cupos
+                            </span>
+
+                            <strong>1 / 6</strong>
+
+                        </div>
+
+                        <div class="tour-guide">
+
+                            <span class="label">
+                                Guía
+                            </span>
+
+                            <strong>Miguel Torres</strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div class="progress-fill yellow-fill fill-17"></div>
+
+                    </div>
+
+                    <p class="availability-text">
+                        17% disponible
+                    </p>
+
+                </div>
+
+                </div>
+
+            </section>
+
+            </main>
+        </div>
+        <script>
+
+            function toggleDropdown(){
+
+                const dropdown = document.getElementById("tourDropdown");
+
+                dropdown.classList.toggle("show");
+            }
+
+        </script>
+    </body>
+</html>

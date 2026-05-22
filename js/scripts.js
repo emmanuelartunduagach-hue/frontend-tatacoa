@@ -1,112 +1,121 @@
 (function () {
-    const destinos = [
-        {
-            nombre: "Atardecer en el Desierto",
-            precio: "$250K",
-            imagen: "assets/img/foto1.png",
-            descripcion: "Explora esta joya arquitectónica iluminada en un ambiente mágico",
-            ubicacion: "Zipaquirá",
-            personas: "2-6",
-            duracion: "2 días"
-        },
-        {
-            nombre: "Aventura en Río Salvaje",
-            precio: "$180K",
-            imagen: "assets/img/foto2.png",
-            descripcion: "Disfruta de rápidos y naturaleza en una experiencia llena de adrenalina",
-            ubicacion: "Caño Cristales",
-            personas: "1-4",
-            duracion: "1 día"
-        },
-        {
-            nombre: "Catedral de Sal - Experiencia Nocturna",
-            precio: "$150K",
-            imagen: "assets/img/foto3.png",
-            descripcion: "Contempla un espectáculo natural con colores únicos del cielo",
-            ubicacion: "Tatacoa",
-            personas: "2-8",
-            duracion: "Medio día"
-        }
-    ];
-
-    function obtenerElementosDetalle() {
-        return {
-            homeSection: document.getElementById("home"),
-            detalleSection: document.getElementById("detalle"),
-            detalleMainImg: document.getElementById("detalle-main-img"),
-            detallePrecio: document.getElementById("detalle-precio"),
-            detalleDuracion: document.getElementById("detalle-duracion"),
-            detalleTitulo: document.getElementById("detalle-titulo"),
-            detalleDescripcion: document.getElementById("detalle-descripcion"),
-            detalleUbicacion: document.getElementById("detalle-ubicacion"),
-            detallePersonas: document.getElementById("detalle-personas")
-        };
+    // Obtener datos reales de las tarjetas
+    function obtenerToursDelDOM() {
+        const tours = [];
+        const cards = document.querySelectorAll('.card');
+        
+        cards.forEach(card => {
+            const titulo = card.querySelector('.title')?.textContent || '';
+            const descripcion = card.querySelector('.card-body > p')?.textContent || '';
+            const precio = card.querySelector('.price')?.textContent || '';
+            const duracion = card.querySelector('.duration')?.textContent || '';
+            const ubicacion = card.querySelector('.card-info span:first-child')?.textContent || '';
+            const personas = card.querySelector('.card-info span:last-child')?.textContent || '';
+            
+            tours.push({
+                titulo,
+                descripcion,
+                precio,
+                duracion,
+                ubicacion,
+                personas,
+                elemento: card
+            });
+        });
+        
+        return tours;
     }
 
-    function mostrarSeccionDetalle(index) {
-        const destino = destinos[index];
-        const {
-            homeSection,
-            detalleSection,
-            detalleMainImg,
-            detallePrecio,
-            detalleDuracion,
-            detalleTitulo,
-            detalleDescripcion,
-            detalleUbicacion,
-            detallePersonas
-        } = obtenerElementosDetalle();
+    let toursOriginales = [];
 
-        if (!destino || !detalleSection || !homeSection) {
-            return;
-        }
+    function inicializarFiltros() {
+        toursOriginales = obtenerToursDelDOM();
+        
+        const precios = new Set();
+        const ubicaciones = new Set();
+        const personas = new Set();
 
-        if (detalleMainImg) {
-            detalleMainImg.src = destino.imagen;
-            detalleMainImg.alt = destino.nombre;
-        }
-        if (detallePrecio) detallePrecio.textContent = destino.precio;
-        if (detalleDuracion) detalleDuracion.textContent = destino.duracion;
-        if (detalleTitulo) detalleTitulo.textContent = destino.nombre;
-        if (detalleDescripcion) detalleDescripcion.textContent = destino.descripcion;
-        if (detalleUbicacion) detalleUbicacion.textContent = destino.ubicacion;
-        if (detallePersonas) detallePersonas.textContent = destino.personas;
+        toursOriginales.forEach(tour => {
+            if (tour.precio) precios.add(tour.precio.trim());
+            if (tour.ubicacion) ubicaciones.add(tour.ubicacion.replace(/.*Villavieja|.*Valle de Cactus|.*Tatacoa/g, match => match).trim());
+            if (tour.personas) personas.add(tour.personas.trim());
+        });
 
-        homeSection.style.display = "none";
-        detalleSection.style.display = "block";
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        // Obtener selects
+        const filtros = document.querySelectorAll('.filter');
+        
+        filtros.forEach(filter => {
+            const label = filter.querySelector('label')?.textContent || '';
+            const select = filter.querySelector('select');
+            
+            if (!select) return;
+
+            if (label.includes('Precio')) {
+                precios.forEach(precio => {
+                    const option = document.createElement('option');
+                    option.value = precio;
+                    option.textContent = precio;
+                    select.appendChild(option);
+                });
+                
+                select.addEventListener('change', aplicarFiltros);
+            } else if (label.includes('Destino')) {
+                ubicaciones.forEach(ubicacion => {
+                    const option = document.createElement('option');
+                    option.value = ubicacion;
+                    option.textContent = ubicacion;
+                    select.appendChild(option);
+                });
+                
+                select.addEventListener('change', aplicarFiltros);
+            } else if (label.includes('Personas')) {
+                personas.forEach(persona => {
+                    const option = document.createElement('option');
+                    option.value = persona;
+                    option.textContent = persona;
+                    select.appendChild(option);
+                });
+                
+                select.addEventListener('change', aplicarFiltros);
+            }
+        });
     }
 
-    function volverInicio() {
-        const { homeSection, detalleSection } = obtenerElementosDetalle();
+    function aplicarFiltros() {
+        const filtros = document.querySelectorAll('.filter select');
+        const precioSeleccionado = filtros[0]?.value || 'Todos los precios';
+        const destinoSeleccionado = filtros[1]?.value || 'Todos los destinos';
+        const personasSeleccionadas = filtros[2]?.value || 'Cualquier grupo';
 
-        if (!detalleSection || !homeSection) {
-            return;
-        }
+        toursOriginales.forEach(tour => {
+            let mostrar = true;
 
-        detalleSection.style.display = "none";
-        homeSection.style.display = "block";
-        window.scrollTo({ top: 0, behavior: "smooth" });
+            // Filtro de precio
+            if (precioSeleccionado !== 'Todos los precios' && tour.precio?.trim() !== precioSeleccionado) {
+                mostrar = false;
+            }
+
+            // Filtro de ubicación
+            if (destinoSeleccionado !== 'Todos los destinos' && !tour.ubicacion?.includes(destinoSeleccionado)) {
+                mostrar = false;
+            }
+
+            // Filtro de personas
+            if (personasSeleccionadas !== 'Cualquier grupo' && tour.personas?.trim() !== personasSeleccionadas) {
+                mostrar = false;
+            }
+
+            tour.elemento.style.display = mostrar ? 'block' : 'none';
+        });
     }
 
     function inicializarEventos() {
-        const botonesDetalle = document.querySelectorAll("section.cards-section:not(#detalle) .card .btn-detalles");
-        const botonVolver = document.querySelector("#detalle .btn-detalles");
-
-        botonesDetalle.forEach((boton, index) => {
-            boton.addEventListener("click", function (event) {
-                event.preventDefault();
-                mostrarSeccionDetalle(index);
-            });
-        });
-
-        if (botonVolver) {
-            botonVolver.addEventListener("click", function (event) {
-                event.preventDefault();
-                volverInicio();
-            });
-        }
+        // Los eventos de detalles ahora se manejan en detail-handler.js
+        // Esta función se mantiene para compatibilidad futura
     }
 
-    document.addEventListener("DOMContentLoaded", inicializarEventos);
+    document.addEventListener("DOMContentLoaded", function() {
+        inicializarFiltros();
+        inicializarEventos();
+    });
 })();

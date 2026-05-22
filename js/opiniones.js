@@ -1,4 +1,17 @@
 (function () {
+    /*
+    ========================================
+    OPINIONES.JS
+    ========================================
+    Lógica de la página de opiniones:
+    - cargar opiniones desde localStorage
+    - filtrar por calificación
+    - ordenar por fecha o mejor valoración
+    - publicar nuevas opiniones
+    - dar like a opiniones
+    ========================================
+    */
+
     const STORAGE_KEY = "tatacoa-opiniones-reviews";
     const FILTER_KEY = "tatacoa-opiniones-filter";
     const SORT_KEY = "tatacoa-opiniones-sort";
@@ -13,7 +26,6 @@
             comentario: "Excelente experiencia. El recorrido estuvo muy bien organizado y la guía fue muy atenta durante todo el viaje.",
             calificacion: 5,
             fecha: "15 Marzo 2026",
-            verificado: true,
             utiles: 24,
             colorAvatar: "green"
         },
@@ -24,7 +36,6 @@
             comentario: "El paisaje superó mis expectativas. Ideal para quienes buscan una experiencia tranquila y visualmente impactante.",
             calificacion: 4,
             fecha: "10 Marzo 2026",
-            verificado: true,
             utiles: 16,
             colorAvatar: "orange"
         },
@@ -35,7 +46,6 @@
             comentario: "Muy buena atención y mucha disposición para resolver dudas. Repetiría el recorrido sin pensarlo.",
             calificacion: 5,
             fecha: "02 Marzo 2026",
-            verificado: false,
             utiles: 19,
             colorAvatar: "blue"
         },
@@ -46,7 +56,6 @@
             comentario: "Una experiencia completa, segura y con paisajes increíbles. El servicio cumplió con lo prometido.",
             calificacion: 4,
             fecha: "25 Febrero 2026",
-            verificado: true,
             utiles: 11,
             colorAvatar: "red"
         },
@@ -57,7 +66,6 @@
             comentario: "La actividad fue interesante, aunque me hubiera gustado un poco más de tiempo en algunos puntos del recorrido.",
             calificacion: 3,
             fecha: "18 Febrero 2026",
-            verificado: false,
             utiles: 7,
             colorAvatar: "brown"
         },
@@ -68,7 +76,6 @@
             comentario: "Perfecto para ir en familia. La logística fue clara y el ambiente muy agradable de principio a fin.",
             calificacion: 5,
             fecha: "06 Enero 2026",
-            verificado: true,
             utiles: 28,
             colorAvatar: "green"
         }
@@ -116,20 +123,113 @@
         }
     }
 
+    function getTimestampFromDateLabel(dateLabel) {
+        if (!dateLabel) {
+            return 0;
+        }
+
+        const normalized = String(dateLabel)
+            .trim()
+            .toLowerCase()
+            .replace(/\s+de\s+/g, ' ');
+
+        const isoMatch = normalized.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (isoMatch) {
+            const parsed = new Date(`${isoMatch[1]}-${isoMatch[2]}-${isoMatch[3]}T00:00:00`).getTime();
+            return Number.isNaN(parsed) ? 0 : parsed;
+        }
+
+        const spanishMatch = normalized.match(/^(\d{1,2})\s+([a-záéíóúñ]+)\s+(\d{4})$/i);
+        if (!spanishMatch) {
+            return 0;
+        }
+
+        const day = Number(spanishMatch[1]);
+        const monthName = spanishMatch[2];
+        const year = Number(spanishMatch[3]);
+        const monthIndex = monthMap[monthName];
+
+        if (typeof monthIndex !== 'number') {
+            return 0;
+        }
+
+        const timestamp = new Date(year, monthIndex, day, 12, 0, 0).getTime();
+        return Number.isNaN(timestamp) ? 0 : timestamp;
+    }
+
+    function getReviewTimestamp(review) {
+        if (!review) {
+            return 0;
+        }
+
+        if (review.createdAt) {
+            const timestamp = new Date(review.createdAt).getTime();
+            if (!Number.isNaN(timestamp)) {
+                return timestamp;
+            }
+        }
+
+        if (review.fechaISO) {
+            const timestamp = new Date(review.fechaISO).getTime();
+            if (!Number.isNaN(timestamp)) {
+                return timestamp;
+            }
+        }
+
+        if (typeof review._ts === 'number' && review._ts > 0) {
+            return review._ts;
+        }
+
+        return getTimestampFromDateLabel(review.fecha) || 0;
+    }
+
+    function normalizeReview(review) {
+        const timestamp = getReviewTimestamp(review) || Date.now();
+        const cleanReview = { ...(review || {}) };
+        delete cleanReview.verificado;
+        delete cleanReview._ts;
+
+        return {
+            ...cleanReview,
+            createdAt: review.createdAt || new Date(timestamp).toISOString(),
+            fecha: review.fecha || formatDisplayDate(timestamp),
+            utiles: Number(review.utiles || 0),
+            calificacion: Number(review.calificacion || 0),
+            colorAvatar: review.colorAvatar || pickAvatarColor(review.nombre),
+            comentario: String(review.comentario || ""),
+            experiencia: String(review.experiencia || ""),
+            nombre: String(review.nombre || "")
+        };
+    }
+
+    function formatDisplayDate(timestamp) {
+        const date = new Date(timestamp);
+        const formatter = new Intl.DateTimeFormat('es-ES', {
+            day: '2-digit',
+            month: 'long',
+            year: 'numeric'
+        });
+
+        const formatted = formatter.format(date);
+        return formatted.charAt(0).toUpperCase() + formatted.slice(1);
+    }
+
     function loadReviews() {
         try {
             const storedReviews = localStorage.getItem(STORAGE_KEY);
 
             if (!storedReviews) {
-                return [...defaultReviews];
+                return defaultReviews.map(normalizeReview);
             }
 
             const parsedReviews = JSON.parse(storedReviews);
-            return Array.isArray(parsedReviews) && parsedReviews.length > 0
-                ? parsedReviews
-                : [...defaultReviews];
+            const normalized = Array.isArray(parsedReviews) && parsedReviews.length > 0
+                ? parsedReviews.map(normalizeReview)
+                : defaultReviews.map(normalizeReview);
+
+            return normalized;
         } catch (error) {
-            return [...defaultReviews];
+            return defaultReviews.map(normalizeReview);
         }
     }
 
@@ -158,37 +258,61 @@
         }
     }
 
+    function getReviewById(id) {
+        return state.reviews.find((review) => Number(review.id) === Number(id));
+    }
+
+    function updateLikeUI(reviewId) {
+        if (!state.refs.reviewList) return;
+
+        const article = state.refs.reviewList.querySelector(`article[data-review-id="${reviewId}"]`);
+        if (!article) return;
+
+        const btn = article.querySelector(".review-like-btn");
+        const data = state.likes[reviewId] || { count: getReviewById(reviewId)?.utiles || 0, liked: false };
+
+        if (btn) {
+            btn.classList.toggle("liked", !!data.liked);
+            const icon = btn.querySelector("i");
+            if (icon) {
+                icon.className = data.liked ? "fa-solid fa-heart" : "fa-regular fa-heart";
+            }
+
+            const countEl = btn.querySelector(".like-count");
+            if (countEl) {
+                countEl.textContent = `${data.count} personas la encontraron útil`;
+            }
+        }
+    }
+
     function toggleLike(reviewId) {
-        if (!state.likes[reviewId]) {
-            state.likes[reviewId] = {
-                count: 0,
-                liked: false
-            };
+        const id = String(reviewId);
+
+        if (!state.likes[id]) {
+            const review = getReviewById(id);
+            state.likes[id] = { count: review ? review.utiles || 0 : 0, liked: false };
         }
 
-        const liked = state.likes[reviewId];
-        if (liked.liked) {
-            liked.count = Math.max(0, liked.count - 1);
-            liked.liked = false;
-        } else {
-            liked.count += 1;
-            liked.liked = true;
-        }
+        const likedObj = state.likes[id];
+        likedObj.liked = !likedObj.liked;
+        likedObj.count = Math.max(0, likedObj.count + (likedObj.liked ? 1 : -1));
 
         saveLikes();
-        renderReviewList();
+        updateLikeUI(id);
+
+        if (typeof window.showNotification === 'function') {
+            window.showNotification(
+                likedObj.liked ? 'Marcaste esta opinión como útil' : 'Quitaste el like de esta opinión',
+                likedObj.liked ? 'success' : 'warning'
+            );
+        }
     }
 
     function getInitials(name) {
         const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
 
-        if (parts.length === 0) {
-            return "--";
-        }
-
-        if (parts.length === 1) {
-            return parts[0].slice(0, 2).toUpperCase();
-        }
+        if (parts.length === 0) return "--";
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
 
         return `${parts[0].charAt(0)}${parts[1].charAt(0)}`.toUpperCase();
     }
@@ -200,39 +324,8 @@
         }).join("");
     }
 
-    function parseSpanishDate(dateLabel) {
-        if (!dateLabel) {
-            return 0;
-        }
-
-        const normalized = String(dateLabel).trim().toLowerCase();
-        const match = normalized.match(/^(\d{1,2})\s+([a-záéíóúñ]+)\s+(\d{4})$/i);
-
-        if (!match) {
-            return 0;
-        }
-
-        const day = Number(match[1]);
-        const monthName = match[2];
-        const year = Number(match[3]);
-        const monthIndex = monthMap[monthName];
-
-        if (typeof monthIndex !== "number") {
-            return 0;
-        }
-
-        return new Date(year, monthIndex, day).getTime();
-    }
-
     function formatCurrentDate() {
-        const formatter = new Intl.DateTimeFormat("es-ES", {
-            day: "2-digit",
-            month: "long",
-            year: "numeric"
-        });
-
-        const formatted = formatter.format(new Date());
-        return formatted.charAt(0).toUpperCase() + formatted.slice(1);
+        return formatDisplayDate(Date.now());
     }
 
     function pickAvatarColor(name) {
@@ -250,37 +343,35 @@
             return review.calificacion === Number(state.activeFilter);
         });
 
-        return reviews.sort((firstReview, secondReview) => {
-            if (state.activeSort === "mejor") {
-                if (secondReview.calificacion !== firstReview.calificacion) {
-                    return secondReview.calificacion - firstReview.calificacion;
+        const normalizedReviews = reviews.map((review) => ({
+            ...review,
+            _ts: getReviewTimestamp(review)
+        }));
+
+        if (state.activeSort === "mejor") {
+            return normalizedReviews.sort((a, b) => {
+                if (b.calificacion !== a.calificacion) {
+                    return b.calificacion - a.calificacion;
                 }
+                return b._ts - a._ts;
+            });
+        }
 
-                return parseSpanishDate(secondReview.fecha) - parseSpanishDate(firstReview.fecha);
-            }
+        if (state.activeSort === "antiguas") {
+            return normalizedReviews.sort((a, b) => a._ts - b._ts);
+        }
 
-            if (state.activeSort === "antiguas") {
-                return parseSpanishDate(firstReview.fecha) - parseSpanishDate(secondReview.fecha);
-            }
-
-            return parseSpanishDate(secondReview.fecha) - parseSpanishDate(firstReview.fecha);
-        });
+        return normalizedReviews.sort((a, b) => b._ts - a._ts);
     }
 
     function buildDistribution() {
         const totalReviews = state.reviews.length;
-        const distribution = [5, 4, 3, 2, 1].map((rating) => {
+
+        return [5, 4, 3, 2, 1].map((rating) => {
             const total = state.reviews.filter((review) => review.calificacion === rating).length;
             const percentage = totalReviews === 0 ? 0 : Math.round((total / totalReviews) * 100);
-
-            return {
-                rating,
-                total,
-                percentage
-            };
+            return { rating, total, percentage };
         });
-
-        return distribution;
     }
 
     function renderSummary() {
@@ -288,7 +379,7 @@
         const averageRating = totalReviews === 0
             ? 0
             : state.reviews.reduce((sum, review) => sum + review.calificacion, 0) / totalReviews;
-        const verifiedPercentage = totalReviews === 0
+        const recommendationPercentage = totalReviews === 0
             ? 0
             : Math.round((state.reviews.filter((review) => review.calificacion >= 4).length / totalReviews) * 100);
         const distribution = buildDistribution();
@@ -306,32 +397,26 @@
         }
 
         if (state.refs.recommendationText) {
-            state.refs.recommendationText.textContent = `${verifiedPercentage}% recomiendan este destino`;
+            state.refs.recommendationText.textContent = `${recommendationPercentage}% recomiendan este destino`;
         }
 
         if (state.refs.ratingDistribution) {
             state.refs.ratingDistribution.innerHTML = distribution
-                .map((item) => {
-                    return `
-                        <div class="rating-row" data-rating-row="${item.rating}">
-                            <div class="rating-label">
-                                ${item.rating} <i class="fa-solid fa-star"></i>
-                            </div>
-                            <div class="progress-bar">
-                                <div class="progress" style="width: ${item.percentage}%"></div>
-                            </div>
-                            <div class="rating-count">${item.total}</div>
+                .map((item) => `
+                    <div class="rating-row" data-rating-row="${item.rating}">
+                        <div class="rating-label">${item.rating} <i class="fa-solid fa-star"></i></div>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: ${item.percentage}%"></div>
                         </div>
-                    `;
-                })
+                        <div class="rating-count">${item.total}</div>
+                    </div>
+                `)
                 .join("");
         }
     }
 
     function renderFormStars() {
-        if (!state.refs.formStars) {
-            return;
-        }
+        if (!state.refs.formStars) return;
 
         state.refs.formStars.innerHTML = Array.from({ length: 5 }, (_, index) => {
             const rating = index + 1;
@@ -341,13 +426,9 @@
     }
 
     function syncFilterButtons() {
-        if (!state.refs.filterButtons) {
-            return;
-        }
+        if (!state.refs.filterButtons) return;
 
-        const buttons = state.refs.filterButtons.querySelectorAll(".filter-btn");
-
-        buttons.forEach((button) => {
+        state.refs.filterButtons.querySelectorAll(".filter-btn").forEach((button) => {
             const isActive = button.dataset.filter === state.activeFilter;
             button.classList.toggle("active", isActive);
         });
@@ -359,67 +440,44 @@
         }
     }
 
-    function escapeHTML(value) {
-        return String(value)
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;")
-            .replace(/'/g, "&#39;")
-            .replace(/`/g, "&#96;");
-    }
-
     function renderReviewCard(review) {
         const likeData = state.likes[review.id] || { count: review.utiles, liked: false };
         const iconClass = likeData.liked ? "fa-solid fa-heart" : "fa-regular fa-heart";
-        const likeCount = likeData.count;
-        const safeNombre = escapeHTML(review.nombre);
-        const safeInitials = escapeHTML(getInitials(review.nombre));
-        const safeExperiencia = escapeHTML(review.experiencia);
-        const safeFecha = escapeHTML(review.fecha);
-        const safeComentario = escapeHTML(review.comentario);
-        const likeActionLabel = likeData.liked ? "Quitar marca de útil" : "Marcar como útil";
-        const likeAriaLabel = `${likeActionLabel}. ${likeCount} personas la encontraron útil`;
 
         return `
             <article class="review-item-card" data-review-id="${review.id}">
                 <div class="review-item-header">
                     <div class="review-user">
-                        <div class="review-avatar ${review.colorAvatar}">${safeInitials}</div>
+                        <div class="review-avatar ${review.colorAvatar}">${getInitials(review.nombre)}</div>
                         <div class="review-user-copy">
                             <div class="review-user-line">
-                                <h4 class="review-user-name">${safeNombre}</h4>
-                                ${review.verificado ? '<span class="review-badge"><i class="fa-solid fa-circle-check"></i> Verificado</span>' : ""}
+                                <h4 class="review-user-name">${review.nombre}</h4>
                             </div>
-                            <p class="review-experience">${safeExperiencia}</p>
+                            <p class="review-experience">${review.experiencia}</p>
                         </div>
                     </div>
-                    <div class="review-date">${safeFecha}</div>
+                    <div class="review-date">${review.fecha}</div>
                 </div>
 
                 <div class="review-item-stars">
                     ${createStars(review.calificacion)}
                 </div>
 
-                <p class="review-comment">${safeComentario}</p>
+                <p class="review-comment">${review.comentario}</p>
 
                 <div class="review-item-footer">
-                    <button class="review-like-btn ${likeData.liked ? "liked" : ""}" data-review-id="${review.id}" type="button" aria-pressed="${likeData.liked}" aria-label="${likeAriaLabel}">
-                        <i class="${iconClass}" aria-hidden="true"></i>
-                        <span class="like-count">${likeCount} personas la encontraron útil</span>
+                    <button class="review-like-btn ${likeData.liked ? "liked" : ""}" data-review-id="${review.id}" type="button">
+                        <i class="${iconClass}"></i>
+                        <span class="like-count">${likeData.count} personas la encontraron útil</span>
                     </button>
-                    <div class="review-item-score">
-                        ${review.calificacion.toFixed(1)} / 5
-                    </div>
+                    <div class="review-item-score">${review.calificacion.toFixed(1)} / 5</div>
                 </div>
             </article>
         `;
     }
 
     function renderReviewList() {
-        if (!state.refs.reviewList) {
-            return;
-        }
+        if (!state.refs.reviewList) return;
 
         const filteredReviews = getFilteredReviews();
 
@@ -444,9 +502,7 @@
     }
 
     function updateCharacterCount() {
-        if (!state.refs.commentField || !state.refs.commentCount) {
-            return;
-        }
+        if (!state.refs.commentField || !state.refs.commentCount) return;
 
         state.refs.commentCount.textContent = `Mínimo 10 caracteres • ${state.refs.commentField.value.length} caracteres`;
     }
@@ -459,7 +515,8 @@
         const name = nameInput ? nameInput.value.trim() : "";
         const comment = commentField ? commentField.value.trim() : "";
 
-        if (!name || !comment || comment.length < 10 || state.formRating === 0) {
+        if (!name || !comment || state.formRating === 0) {
+            window.showNotification("Por favor completa todos los campos y la calificación", "error");
             return;
         }
 
@@ -470,23 +527,23 @@
             comentario: comment,
             calificacion: state.formRating,
             fecha: formatCurrentDate(),
-            verificado: false,
             utiles: 0,
-            colorAvatar: pickAvatarColor(name)
+            colorAvatar: pickAvatarColor(name),
+            createdAt: new Date().toISOString()
         };
 
-        state.reviews = [newReview, ...state.reviews];
+        state.reviews = [normalizeReview(newReview), ...state.reviews.map(normalizeReview)];
         saveReviews();
+
+        state.likes[String(newReview.id)] = { count: 0, liked: false };
+        saveLikes();
+
+        window.showNotification("Tu opinión fue publicada", "success");
         state.formRating = 0;
         saveState(FORM_RATING_KEY, String(state.formRating));
 
-        if (nameInput) {
-            nameInput.value = "";
-        }
-
-        if (commentField) {
-            commentField.value = "";
-        }
+        if (nameInput) nameInput.value = "";
+        if (commentField) commentField.value = "";
 
         updateCharacterCount();
         renderReviews();
@@ -502,10 +559,7 @@
         if (state.refs.filterButtons) {
             state.refs.filterButtons.addEventListener("click", (event) => {
                 const button = event.target.closest(".filter-btn");
-
-                if (!button) {
-                    return;
-                }
+                if (!button) return;
 
                 state.activeFilter = button.dataset.filter || "all";
                 saveState(FILTER_KEY, state.activeFilter);
@@ -524,11 +578,7 @@
         if (state.refs.formStars) {
             state.refs.formStars.addEventListener("click", (event) => {
                 const star = event.target.closest("i[data-rating]");
-
-                if (!star) {
-                    return;
-                }
-
+                if (!star) return;
                 setFormRating(Number(star.dataset.rating));
             });
         }
@@ -544,10 +594,7 @@
         if (state.refs.reviewList) {
             state.refs.reviewList.addEventListener("click", (event) => {
                 const likeBtn = event.target.closest(".review-like-btn");
-
-                if (!likeBtn) {
-                    return;
-                }
+                if (!likeBtn) return;
 
                 const reviewId = Number(likeBtn.dataset.reviewId);
                 toggleLike(reviewId);
@@ -557,10 +604,7 @@
 
     function renderShell() {
         const container = document.getElementById("reviews-container");
-
-        if (!container) {
-            return false;
-        }
+        if (!container) return false;
 
         container.innerHTML = `
             <section class="opiniones-section">
@@ -597,12 +641,7 @@
                                 Tu Nombre *
                             </label>
 
-                            <input
-                                id="review-name"
-                                type="text"
-                                placeholder="Escribe tu nombre"
-                                autocomplete="name"
-                            >
+                            <input id="review-name" type="text" placeholder="Escribe tu nombre" autocomplete="name">
                         </div>
 
                         <div class="rating-group">
@@ -621,10 +660,7 @@
                             Tu Experiencia *
                         </label>
 
-                        <textarea
-                            id="review-comment"
-                            placeholder="Cuéntanos sobre tu experiencia en el tour..."
-                        ></textarea>
+                        <textarea id="review-comment" placeholder="Cuéntanos sobre tu experiencia en el tour..."></textarea>
 
                         <small id="review-comment-count">Mínimo 10 caracteres • 0 caracteres</small>
                     </div>
@@ -692,10 +728,7 @@
 
     function initializeReviewsPage() {
         const hasRendered = renderShell();
-
-        if (!hasRendered) {
-            return;
-        }
+        if (!hasRendered) return;
 
         state.reviews = loadReviews();
         state.likes = loadLikes();

@@ -4,30 +4,33 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Tatacoa Verde</title>
+        <link rel="icon" href="assets/img/logo.png">
         <link rel="stylesheet" href="css/styles.css">
+        <link rel="stylesheet" href="css/detalles.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        <script src="js/layouts/navbar.js" defer></script>
     </head>
     <body> 
         <section id="home">  
                 <!-- barra de navegación --> 
             <header class="navbar">
                 <div class="logo">
-                    <img src="assets/img/logo.png" alt="Tatacoa Verde">
+                    <a href="index.html"><img src="assets/img/logo.png" alt="Tatacoa Verde"></a>
                 </div>
                 <nav class="nav-links">
                     <a href="index.html" class="nav-item active">
                         <i class="fa-solid fa-house"></i>
-                        Inicio
+                        <span class="nav-text">Inicio</span>
                     </a>
 
                     <a href="opiniones.html" class="nav-item">
                         <i class="fa-regular fa-star"></i>
-                        Opiniones
+                        <span class="nav-text">Opiniones</span>
                     </a>
 
                         <a href="login.html" class="btn">
                         <i class="fa-solid fa-arrow-right-to-bracket"></i>
-                        Acceder
+                        <span class="nav-text">Acceder</span>
                     </a>
                 </nav>
                 </header>
@@ -85,28 +88,44 @@
                     <div class="cards">
 
                         <!-- CARD 1 -->
-                        <div class="card">
+                        <div class="card"
+                             data-tour-id="1"
+                             data-tour-title="TOUR CLASICO"
+                             data-tour-image="assets/img/foto20.jpg"
+                             data-tour-price="$345K"
+                             data-tour-duration="2 días"
+                             data-tour-location="Villavieja"
+                             data-tour-capacity="2-8"
+                             data-tour-description="Explora este destino y vive una experiencia inolvidable en el Desierto de la Tatacoa">
                             <div class="card-img">
-                                <img src="assets/img/foto1.png" alt="">
-                                <span class="price">$250K</span>
+                                <img src="assets/img/foto20.jpg" alt="">
+                                <span class="price">$345K</span>
                                 <div class="duration"><i class="fa-regular fa-calendar"></i> 2 días</div>
                             </div>
 
                             <div class="card-body">
-                                <h3 class="title green">Atardecer en el Desierto</h3>
-                                <p>Explora esta joya arquitectónica iluminada en un ambiente mágico</p>
+                                <h3 class="title green">TOUR CLASICO</h3>
+                                <p>Explora este destino y vive una experiencia inolvidable en el Desierto de la Tatacoa</p>
 
                                 <div class="card-info">
-                                    <span><i class="fa-solid fa-location-dot"></i> Zipaquirá</span>
-                                    <span><i class="fa-solid fa-users"></i> 2-6</span>
+                                    <span><i class="fa-solid fa-location-dot"></i> Villavieja</span>
+                                    <span><i class="fa-solid fa-users"></i> 2-8</span>
                                 </div>
 
-                                <a href="#" class="btn-detalles">Ver Detalles</a>
+                                <a href="#" class="btn-detalles" data-show-detail="1">Ver Detalles</a>
                             </div>
                         </div>
 
-                        <!-- CARD 2 -->
-                        <div class="card">
+                         <!-- CARD 2 -->
+                        <div class="card"
+                             data-tour-id="2"
+                             data-tour-title="Aventura en Cactus"
+                             data-tour-image="assets/img/foto2.png"
+                             data-tour-price="$180K"
+                             data-tour-duration="1 día"
+                             data-tour-location="Valle de Cactus"
+                             data-tour-capacity="1-4"
+                             data-tour-description="Explora cactus gigantes y senderos naturales en el desierto">
                             <div class="card-img">
                                 <img src="assets/img/foto2.png" alt="">
                                 <span class="price">$180K</span>
@@ -114,20 +133,28 @@
                             </div>
 
                             <div class="card-body">
-                                <h3 class="title orange">Aventura en Río Salvaje</h3>
-                                <p>Disfruta de rápidos y naturaleza en una experiencia llena de adrenalina</p>
+                                <h3 class="title orange">Aventura en Cactus</h3>
+                                <p>Explora cactus gigantes y senderos naturales en el desierto</p>
 
                                 <div class="card-info">
-                                    <span><i class="fa-solid fa-location-dot"></i> Caño Cristales</span>
+                                    <span><i class="fa-solid fa-location-dot"></i> Valle de Cactus</span>
                                     <span><i class="fa-solid fa-users"></i> 1-4</span>
                                 </div>
 
-                               <a href="#" class="btn-detalles">Ver Detalles</a>
+                               <a href="#" class="btn-detalles" data-show-detail="2">Ver Detalles</a>
                             </div>
                         </div>
 
                         <!-- CARD 3 -->
-                        <div class="card">
+                        <div class="card"
+                             data-tour-id="3"
+                             data-tour-title="Atardecer Mágico"
+                             data-tour-image="assets/img/foto3.png"
+                             data-tour-price="$150K"
+                             data-tour-duration="Medio día"
+                             data-tour-location="Tatacoa"
+                             data-tour-capacity="2-8"
+                             data-tour-description="Contempla un espectáculo natural con colores únicos del cielo">
                             <div class="card-img">
                                 <img src="assets/img/foto3.png" alt="">
                                 <span class="price">$150K</span>
@@ -135,7 +162,7 @@
                             </div>
 
                             <div class="card-body">
-                                <h3 class="title green">Catedral de Sal - Experiencia Nocturna</h3>
+                                <h3 class="title green">Atardecer Mágico</h3>
                                 <p>Contempla un espectáculo natural con colores únicos del cielo</p>
 
                                 <div class="card-info">
@@ -143,7 +170,7 @@
                                     <span><i class="fa-solid fa-users"></i> 2-8</span>
                                 </div>
 
-                               <a href="#" class="btn-detalles">Ver Detalles</a>
+                               <a href="#" class="btn-detalles" data-show-detail="3">Ver Detalles</a>
                             </div>
                         </div>
 
@@ -151,32 +178,139 @@
                 </section>
                 <!-- sección de detalle (se muestra al hacer clic en "Ver Detalles") -->
                 <section id="detalle" class="cards-section hidden">
-                    <div class="cards">
-                        <div class="card" id="detalle-card">
-                            <div class="card-img">
-                                <img id="detalle-main-img" src="" alt="">
-                                <span class="price" id="detalle-precio"></span>
-                                <div class="duration"><i class="fa-regular fa-calendar"></i> <span id="detalle-duracion"></span></div>
-                            </div>
-
-                            <div class="card-body">
-                                <h3 class="title green" id="detalle-titulo"></h3>
-                                <p id="detalle-descripcion"></p>
-
-                                <div class="card-info">
-                                    <span><i class="fa-solid fa-location-dot"></i> <span id="detalle-ubicacion"></span></span>
-                                    <span><i class="fa-solid fa-users"></i> <span id="detalle-personas"></span></span>
-                                </div>
-
-                                <div id="detalle-thumbs"></div>
-
-                                <a href="#" class="btn-detalles">Volver</a>
+                    <div class="galeria">
+                        <div class="imagen-principal">
+                            <img id="imagenGrande" src="" alt="Detalle del tour">
+                            <div class="rating">
+                                <i class="fa-solid fa-star estrella"></i>
+                                <span class="numero" id="detalle-rating">4.8</span>
+                                <span class="texto" id="detalle-reviews">(0 opiniones)</span>
                             </div>
                         </div>
+
+                        <div class="miniaturas">
+                            <div class="miniatura activa"><img src="" alt=""></div>
+                            <div class="miniatura"><img src="" alt=""></div>
+                            <div class="miniatura"><img src="" alt=""></div>
+                            <div class="miniatura"><img src="" alt=""></div>
+                        </div>
+                    </div>
+
+                    <section class="tour-section">
+                        <div class="tour-info">
+                            <div class="tour-header">
+                                <h1 id="detalle-titulo"></h1>
+
+                                <div class="tour-meta">
+                                    <span><i class="fa-solid fa-location-dot"></i> <span id="detalle-ubicacion"></span></span>
+                                    <span><i class="fa-regular fa-clock"></i> <span id="detalle-duracion"></span></span>
+                                </div>
+                            </div>
+
+                            <div class="card">
+                                <h2>Descripción</h2>
+                                <p id="detalle-descripcion"></p>
+                            </div>
+
+                            <div class="card incluye">
+                                <h2>Qué incluye</h2>
+                                <div class="incluye-grid" id="detalle-includes"></div>
+                            </div>
+
+                            <div class="card">
+                                <h2>Itinerario</h2>
+                                <div class="itinerario" id="detalle-itinerario"></div>
+                            </div>
+                        </div>
+
+                        <div class="reserva-card" data-precio-base="0" data-precio-transporte="0">
+                            <p class="precio-label">Precio por persona</p>
+                            <h2 class="precio" id="detalle-precio">$0</h2>
+
+                            <label>Fecha del tour</label>
+                            <input type="date">
+
+                            <label>Número de personas</label>
+                            <div class="contador">
+                                <button type="button" class="persona-btn" data-action="restar">-</button>
+                                <input type="text" value="2" id="personas" readonly>
+                                <button type="button" class="persona-btn" data-action="sumar">+</button>
+                            </div>
+
+                            <h3>Opciones de Acomodación</h3>
+
+                            <button type="button" class="habitacion activa" data-habitacion="" data-precio="0">
+                                <div>
+                                    <i class="fa-solid fa-house-chimney habitacion-icon"></i>
+                                    <strong id="habitacionNombreA">Habitación Pareja</strong>
+                                    <p id="habitacionDescA">Opción 1</p>
+                                </div>
+                                <div class="precios">
+                                    <span id="habitacionPrecioA">+$0</span>
+                                </div>
+                            </button>
+
+                            <button type="button" class="habitacion" data-habitacion="" data-precio="0">
+                                <div>
+                                    <i class="fa-solid fa-bed habitacion-icon"></i>
+                                    <strong id="habitacionNombreB">Habitación Múltiple</strong>
+                                    <p id="habitacionDescB">Opción 2</p>
+                                </div>
+                                <div class="precios">
+                                    <span id="habitacionPrecioB">+$0</span>
+                                </div>
+                            </button>
+
+                            <label class="transporte-card" for="transporte">
+                                <span class="transporte-info">
+                                    <i class="fa-solid fa-van-shuttle"></i>
+                                    <span>
+                                        <strong>Incluir transporte</strong>
+                                        <small id="detalle-transporte-text">Ida y vuelta</small>
+                                    </span>
+                                </span>
+                                <span class="switch">
+                                    <input type="checkbox" id="transporte" checked>
+                                    <span></span>
+                                </span>
+                            </label>
+
+                            <div class="total-box">
+                                <div class="fila">
+                                    <span>Precio tour</span>
+                                    <strong id="precioTour">$0</strong>
+                                </div>
+                                <div class="fila">
+                                    <span id="habitacionNombre">Habitación</span>
+                                    <strong id="habitacionPrecio">+$0</strong>
+                                </div>
+                                <div class="fila" id="transporteFila">
+                                    <span>Transporte</span>
+                                    <strong id="transportePrecio">+$0</strong>
+                                </div>
+                                <div class="fila">
+                                    <span id="personasTotalLabel">2 personas</span>
+                                    <strong id="personasTotal">x 2</strong>
+                                </div>
+                                <hr>
+                                <div class="fila total">
+                                    <span>Total</span>
+                                    <strong id="totalReserva">$0</strong>
+                                </div>
+                            </div>
+
+                            <a href="" class="btn-reserva" id="detalle-reserva-link">Reservar Ahora</a>
+                        </div>
+                    </section>
+
+                    <div class="detalle-volver">
+                        <a href="#" class="btn-detalles" id="btn-volver">Volver</a>
                     </div>
                 </section>
 
     <script src="js/scripts.js"></script>
+    <script src="js/detalle.js"></script>
+    <script src="js/detail-handler.js"></script>
 
                 <!-- informacion de la empresa -->
             <footer class="footer">

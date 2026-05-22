@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Disponibilidad</title>
+        <link rel="icon" href="/assets/img/logo.png">
+        <link rel="stylesheet" href="../css/disponibilidad.css">
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+            >
+    </head>
+    <body>
+
+        <div class="admin-container">
+            <aside class="sidebar">
+                <div>
+                    <div class="sidebar-top">
+
+                        <img
+                            src="../assets/img/logo.png"
+                            alt="Logo"
+                            class="logo"
+                        >
+
+                        <button class="menu-btn" id="toggleSidebar">
+                            <i class="fa-solid fa-bars"></i>
+                        </button>
+
+                    </div>
+                    <div class="user-info">
+
+                        <div class="avatar">
+                            M
+                        </div>
+
+                        <div class="user-text">
+                            <h3>María Gerente</h3>
+                            <span>Administrador</span>
+                        </div>
+
+                    </div>
+                    <!-- MENU -->
+                    <nav class="sidebar-menu">
+
+                        <a href="dashboard.html">
+
+                            <i class="fa-solid fa-table-columns"></i>
+
+                            <span>Dashboard</span>
+
+                        </a>
+                        <a
+                            href="reservas.html"
+                           
+                        >
+                            <i class="fa-regular fa-calendar"></i>
+                            <span>Gestión de Reservas</span>
+
+                        </a>
+                        <a href="guias.html">
+                            <i class="fa-solid fa-users"></i>
+                            <span>Gestión de Guías</span>
+
+                        </a>
+                        <a href="disponibilidad.html"class="active">
+
+                            <i class="fa-regular fa-clock"></i>
+
+                            <span>Disponibilidad</span>
+
+                        </a>
+                        <a href="precios.html">
+                            <i class="fa-solid fa-dollar-sign"></i>
+                            <span>Precios y Acomodaciones</span>
+
+                        </a>
+                        <a href="configuracion.html">
+                            
+                            <i class="fa-solid fa-gear"></i>
+                            <span>Configuración</span>
+
+                        </a>
+                    </nav>
+
+                </div>
+                <!-- LOGOUT -->
+                <div class="logout">
+
+                    <a href="../index.html">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        <span>Cerrar Sesión</span>
+                    </a>
+
+                </div>
+
+            </aside>
+            <main class="main-content">
+                <section class="guides-header">
+
+                    <div class="guides-title">
+
+                        <h1>Disponibilidad</h1>
+
+                        <p>
+                            Administra los cupos disponibles para cada tour
+                        </p>
+                    </div>
+                </section>
+                <section class="create-availability-container">
+
+                    <h2 class="availability-title">
+                        Agregar Disponibilidad
+                    </h2>
+
+                    <form class="availability-form">
+
+                        <!-- FILA 1 -->
+
+                        <div class="form-row">
+
+                            <!-- TOUR -->
+
+                            <div class="form-group">
+
+                                <label>
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    Tour *
+                                </label>
+
+                                <select>
+                                    <option>
+                                        Desierto Rojo - Tour Completo
+                                    </option>
+
+                                    <option>
+                                        Aventura en Cactus
+                                    </option>
+
+                                    <option>
+                                        Atardecer Mágico
+                                    </option>
+                                </select>
+
+                            </div>
+
+                            <!-- FECHA -->
+
+                            <div class="form-group">
+
+                                <label>
+                                    <i class="fa-regular fa-calendar"></i>
+                                    Fecha *
+                                </label>
+
+                                <input
+                                    type="text"
+                                    value="10/05/2026"
+                                >
+
+                            </div>
+
+                        </div>
+
+                        <!-- FILA 2 -->
+
+                        <div class="form-row">
+
+                            <!-- CUPOS -->
+
+                            <div class="form-group">
+
+                                <label>
+                                    <i class="fa-solid fa-users"></i>
+                                    Cupos Totales *
+                                </label>
+
+                                <input
+                                    type="number"
+                                    value="6"
+                                >
+
+                            </div>
+
+                            <!-- DISPONIBLES -->
+
+                            <div class="form-group">
+
+                                <label>
+                                    <i class="fa-solid fa-users"></i>
+                                    Cupos Disponibles *
+                                </label>
+
+                                <input
+                                    type="number"
+                                    value="6"
+                                >
+
+                            </div>
+
+                        </div>
+
+                        <!-- GUÍA -->
+
+                        <div class="form-group full-width">
+
+                            <label>
+                                Guía Asignado
+                            </label>
+
+                            <select>
+                                <option>
+                                    Sin asignar
+                                </option>
+
+                                <option>
+                                    Pedro Sánchez
+                                </option>
+
+                                <option>
+                                    Carolina Méndez
+                                </option>
+                            </select>
+
+                        </div>
+
+                        <!-- BOTONES -->
+
+                        <div class="form-buttons">
+
+                            <button type="submit" class="btn-save">
+
+                                <i class="fa-regular fa-floppy-disk"></i>
+
+                                Crear
+
+                            </button>
+
+                            <a href="disponibilidad.html" class="btn-cancel">
+
+                                <i class="fa-solid fa-xmark"></i>
+
+                                Cancelar
+
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </section>
+            </main>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,336 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Gestión de Guías</title>
+        <link rel="icon" href="/img/logo.png">
+        <link rel="stylesheet" href="/CSS/guia.css">
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+            >
+    </head>
+    <body>
+
+        <div class="admin-container">
+            <aside class="sidebar">
+                <div>
+                    <div class="sidebar-top">
+
+                        <img
+                            src="/img/logo.png"
+                            alt="Logo"
+                            class="logo"
+                        >
+
+                        <button class="menu-btn" id="toggleSidebar">
+                            <i class="fa-solid fa-bars"></i>
+                        </button>
+
+                    </div>
+                    <div class="user-info">
+
+                        <div class="avatar">
+                            C
+                        </div>
+
+                        <div class="user-text">
+                            <h3>Carlos Administrador</h3>
+                            <span>Superadmin</span>
+                        </div>
+
+                    </div>
+                    <!-- MENU -->
+                    <nav class="sidebar-menu">
+
+                        <a href="dashboard.html">
+
+                            <i class="fa-solid fa-table-columns"></i>
+
+                            <span>Dashboard</span>
+
+                        </a>
+                        <a
+                            href="reservas.html"
+                           
+                        >
+                            <i class="fa-regular fa-calendar"></i>
+                            <span>Gestión de Reservas</span>
+
+                        </a>
+
+                        <a href="gestion_de_tours.html">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Gestión de Tours</span>
+                        </a>
+
+                        <a href="guias.html" class="active">
+                            <i class="fa-solid fa-users"></i>
+                            <span>Gestión de Guías</span>
+
+                        </a>
+                        <a href="disponibilidad.html">
+
+                            <i class="fa-regular fa-clock"></i>
+
+                            <span>Disponibilidad</span>
+
+                        </a>
+                        <a href="precios.html">
+                            <i class="fa-solid fa-dollar-sign"></i>
+                            <span>Precios y Acomodaciones</span>
+
+                        </a>
+                        <a href="configuracion.html">
+                            
+                            <i class="fa-solid fa-gear"></i>
+                            <span>Configuración</span>
+
+                        </a>
+                    </nav>
+
+                </div>
+                <!-- LOGOUT -->
+                <div class="logout">
+
+                    <a href="../index.html">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        <span>Cerrar Sesión</span>
+                    </a>
+
+                </div>
+
+            </aside>
+            <!-- MAIN -->
+            <main class="main-content">
+
+                <!-- HEADER GUIAS -->
+                <section class="guides-header">
+
+                    <div class="guides-title">
+
+                        <h1>Gestión de Guías</h1>
+
+                        <p>
+                            Administra los guías turísticos y sus asignaciones
+                        </p>
+                    </div>
+                   <a href="nuevo_guia.html" class="btn-new-guide">
+                        <i class="fa-solid fa-plus"></i>
+                        Crear Nuevo Guía
+                    </a>
+                </section>
+                <section class="guides-stats">
+
+                    <!-- CARD 1: GUÍAS ACTIVOS -->
+                    <div class="guide-card">
+                        <div class="guide-top">
+                            <div class="guide-icon green-icon">
+                                <i class="fa-regular fa-circle-check"></i>
+                            </div>
+                            <h3 class="guide-number green-number" id="active-guides-number">3</h3>
+                        </div>
+                        <h4>Guías Activos</h4>
+                    </div>
+
+                    <!-- CARD 2: TOURS ASIGNADOS -->
+                    <div class="guide-card">
+                        <div class="guide-top">
+                            <div class="guide-icon orange-icon">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <h3 class="guide-number orange-number" id="assigned-tours-number">6</h3>
+                        </div>
+                        <h4>Tours Asignados</h4>
+                    </div>
+
+                    <!-- CARD 3: IDIOMAS DISPONIBLES -->
+                    <div class="guide-card">
+                        <div class="guide-top">
+                            <div class="guide-icon brown-icon">
+                                <i class="fa-solid fa-globe"></i>
+                            </div>
+                            <h3 class="guide-number brown-number" id="languages-number">4</h3>
+                        </div>
+                        <h4>Idiomas Disponibles</h4>
+                    </div>
+                </section>
+                <section class="guides-toolbar">
+                    <!-- SEARCH -->
+                    <div class="guides-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="guide-search" placeholder="Buscar guía por nombre o idioma...">
+                    </div>
+                    <!-- FILTERS -->
+                    <div class="guides-actions">
+                        <button class="filter-btn">
+                            <i class="fa-solid fa-filter"></i>
+                        </button>
+                        <select class="guides-select" id="language-filter">
+                            <option>
+                                Todos los idiomas
+                            </option>
+                            <option>Español</option>
+                            <option>Inglés</option>
+                            <option>Francés</option>
+                        </select>
+                    </div>
+                </section>
+                    <!-- GUIDE CARD -->
+                <!-- CONTENEDOR GENERAL -->
+                <div class="guides-list" id="guides-list">
+
+                    <!-- USUARIO 1 -->
+                    <div class="guide-profile-card">
+
+                        <div class="guide-profile-left">
+
+                            <div class="guide-avatar">
+                                P
+                            </div>
+
+                            <div class="guide-info">
+
+                                <h3>Pedro Sánchez</h3>
+
+                                <p class="guide-specialty">
+                                    Geología y Formaciones Rocosas
+                                </p>
+
+                                <div class="guide-contact">
+
+                                    <span>
+                                        <i class="fa-regular fa-envelope"></i>
+                                        pedro.guide@tatacoa.com
+                                    </span>
+
+                                    <span>
+                                        <i class="fa-solid fa-phone"></i>
+                                        +57 310 111 2222
+                                    </span>
+
+                                    <span>
+                                        <i class="fa-solid fa-globe"></i>
+                                        Español, Inglés
+                                    </span>
+
+                                </div>
+
+                                <div class="guide-tours">
+
+                                    <h4>Tours Asignados:</h4>
+
+                                    <div class="tour-tags">
+                                        <span>Desierto Rojo - Tour Completo</span>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="guide-actions">
+
+                            <button class="view-btn">
+                                <i class="fa-regular fa-eye-slash"></i>
+                            </button>
+
+                            <a href="edit_guia.html?edit=0" class="edit-btn">
+                                <i class="fa-regular fa-pen-to-square"></i>
+                            </a>
+
+                            <button class="delete-btn">
+                                <i class="fa-regular fa-trash-can"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- USUARIO 2 -->
+                    <div class="guide-profile-card">
+
+                        <div class="guide-profile-left">
+
+                            <div class="guide-avatar">
+                                C
+                            </div>
+
+                            <div class="guide-info">
+
+                                <h3>Carolina Méndez</h3>
+
+                                <p class="guide-specialty">
+                                    Botánica y Flora Desértica
+                                </p>
+
+                                <div class="guide-contact">
+
+                                    <span>
+                                        <i class="fa-regular fa-envelope"></i>
+                                        carolina.guide@tatacoa.com
+                                    </span>
+
+                                    <span>
+                                        <i class="fa-solid fa-phone"></i>
+                                        +57 311 222 3333
+                                    </span>
+
+                                    <span>
+                                        <i class="fa-solid fa-globe"></i>
+                                        Español, Inglés, Francés
+                                    </span>
+
+                                </div>
+
+                                <div class="guide-tours">
+
+                                    <h4>Tours Asignados:</h4>
+
+                                    <div class="tour-tags">
+                                        <span>Aventura en Cactus</span>
+                                        <span>Atardecer Mágico</span>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="guide-actions">
+
+                            <button class="view-btn">
+                                <i class="fa-regular fa-eye-slash"></i>
+                            </button>
+
+                            <a href="edit_guia.html?edit=1" class="edit-btn">
+                                <i class="fa-regular fa-pen-to-square"></i>
+                            </a>
+
+                            <button class="delete-btn">
+                                <i class="fa-regular fa-trash-can"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+                
+            </main>
+       </div>
+          <script src="../js/app_storage.js"></script>
+          <script src="../js/guias.js"></script>
+          <script src="../js/sidebar.js"></script>
+    </body>
+</html>
+
+
+
+
+
+
+

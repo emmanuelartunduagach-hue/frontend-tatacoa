@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Dashboard Admin</title>
+        <link rel="icon" href="/assets/img/logo.png">
+        <link rel="stylesheet" href="../css/guia/dashboard.css">
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+            >
+    </head>
+
+    <body>
+
+        <div class="admin-container">
+            <aside class="sidebar">
+                <div>
+                    <div class="sidebar-top">
+
+                        <img
+                            src="../assets/img/logo.png"
+                            alt="Logo"
+                            class="logo"
+                        >
+
+                        <button class="menu-btn" id="toggleSidebar">
+                            <i class="fa-solid fa-bars"></i>
+                        </button>
+
+                    </div>
+                    <div class="user-info">
+
+                        <div class="avatar">
+                            P
+                        </div>
+
+                        <div class="user-text">
+                            <h3>Pedro Sánchez</h3>
+                            <span>Guía</span>
+                        </div>
+
+                    </div>
+                    <!-- MENU -->
+                    <nav class="sidebar-menu">
+
+                        <a href="dashboard.html" class="active">
+                            <i class="fa-solid fa-table-columns"></i>
+                            <span>Dashboard</span>
+                        </a>
+
+                        <a href="reservas.html">
+                            <i class="fa-regular fa-calendar"></i>
+                            <span>Gestión de Reservas</span>
+                        </a>
+
+                        <a href="config_guia.html">
+                            <i class="fa-solid fa-gear"></i>
+                            <span>Configuración</span>
+                        </a>
+
+                    </nav>
+
+                </div>
+                <!-- LOGOUT -->
+                <div class="logout">
+
+                    <a href="../index.html">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        <span>Cerrar Sesión</span>
+                    </a>
+
+                </div>
+
+            </aside>
+            <!-- MAIN CONTENT -->
+            <main class="main-content">
+                <!-- HEADER -->
+                <header class="top-header">
+
+                    <h1>Panel Administrativo</h1>
+                    <a href="/index.html" class="public-link">
+                        Ver sitio público
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </header>
+                <!-- BANNER -->
+                <section class="welcome-banner">
+
+                    <h2>
+                       Bienvenido, Pedro Sánchez
+                    </h2>
+
+                    <p>
+                        Geología y Formaciones Rocosas
+
+                </section>
+                <!-- CARDS -->
+
+                <section class="stats-cards">
+
+                    <!-- CARD 1 -->
+                    <div class="stat-card">
+
+                        <div class="card-top">
+
+                            <div class="icon green-light">
+                                <i class="fa-regular fa-calendar"></i>
+                            </div>
+
+                            <h3 class="green-text">7</h3>
+
+                        </div>
+
+                        <div class="card-info">
+
+                            <h4>Total Reservas</h4>
+                            <a href="reservas.html" class="green-link">
+                                Ver todas
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CARD 2 -->
+                    <div class="stat-card">
+
+                        <div class="card-top">
+
+                            <div class="icon orange-light">
+                                <i class="fa-solid fa-dollar-sign"></i>
+                            </div>
+
+                            <h3 class="orange-text">$6.3M</h3>
+
+                        </div>
+
+                        <div class="card-info">
+
+                            <h4>Ingresos Totales</h4>
+
+                            <span>De reservas confirmadas</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CARD 3 -->
+                    <div class="stat-card">
+
+                        <div class="card-top">
+
+                            <div class="icon green-light">
+                                <i class="fa-regular fa-circle-check"></i>
+                            </div>
+
+                            <h3 class="green-text">4</h3>
+
+                        </div>
+
+                        <div class="card-info">
+
+                            <h4>Confirmadas</h4>
+
+                            <span>1 pendientes</span>
+
+                        </div>
+
+                    </div>
+
+                </section>
+                    <!-- RESERVAS -->
+
+                <section class="reservations-section">
+
+                    <!-- RESERVAS RECIENTES -->
+                    <div class="reservations-box">
+
+                        <div class="section-header">
+
+                            <h2>Reservas Recientes</h2>
+
+                            <a href="reservas.html" class="green-link">
+                                Ver todas
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+
+                        </div>
+
+                        <!-- ITEM -->
+
+                        <div class="reservation-item">
+
+                            <div class="reservation-left">
+
+                                <div class="reservation-avatar">
+                                    M
+                                </div>
+
+                                <div>
+                                    <h3>María González</h3>
+                                    <p>Desierto Rojo - Tour Completo</p>
+                                </div>
+
+                            </div>
+
+                            <div class="reservation-right">
+
+                                <h4>$1000K</h4>
+
+                                <span class="status confirmed">
+                                    Confirmada
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- ITEM -->
+
+                        <div class="reservation-item">
+
+                            <div class="reservation-left">
+
+                                <div class="reservation-avatar">
+                                    C
+                                </div>
+
+                                <div>
+                                    <h3>Carlos Ramírez</h3>
+                                    <p>Aventura en Cactus</p>
+                                </div>
+
+                            </div>
+
+                            <div class="reservation-right">
+
+                                <h4>$360K</h4>
+
+                                <span class="status confirmed">
+                                    Confirmada
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- ITEM -->
+
+                        <div class="reservation-item">
+
+                            <div class="reservation-left">
+
+                                <div class="reservation-avatar">
+                                    L
+                                </div>
+
+                                <div>
+                                    <h3>Laura Martínez</h3>
+                                    <p>Atardecer Mágico</p>
+                                </div>
+
+                            </div>
+
+                            <div class="reservation-right">
+
+                                <h4>$900K</h4>
+
+                                <span class="status pending">
+                                    Pendiente
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- ITEM -->
+
+                        <div class="reservation-item">
+
+                            <div class="reservation-left">
+
+                                <div class="reservation-avatar">
+                                    D
+                                </div>
+
+                                <div>
+                                    <h3>Diego Herrera</h3>
+                                    <p>Expedición Nocturna</p>
+                                </div>
+
+                            </div>
+
+                            <div class="reservation-right">
+
+                                <h4>$600K</h4>
+
+                                <span class="status confirmed">
+                                    Confirmada
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- ITEM -->
+
+                        <div class="reservation-item">
+
+                            <div class="reservation-left">
+
+                                <div class="reservation-avatar">
+                                    A
+                                </div>
+
+                                <div>
+                                    <h3>Ana Silva</h3>
+                                    <p>Tour Aventura Total</p>
+                                </div>
+
+                            </div>
+
+                            <div class="reservation-right">
+
+                                <h4>$3600K</h4>
+
+                                <span class="status confirmed">
+                                    Confirmada
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RESERVAS PENDIENTES -->
+
+                    <div class="pending-box">
+
+                        <div class="section-header">
+
+                            <h2>Reservas Pendientes</h2>
+
+                            <a href="reservas.html" class="yellow-link">
+                                Ver pendientes
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </section>
+                <!-- ACCIONES RAPIDAS --> 
+
+                <section class="quick-actions">
+
+                    <h2>Acciones Rápidas</h2>
+
+                    <div class="actions-grid">
+
+                        <!-- RESERVAS -->
+
+                        <a
+                            href="reservas.html"
+                            class="action-card reservations-action"
+                        >
+
+                            <div class="action-icon green-action">
+
+                                <i class="fa-regular fa-calendar"></i>
+
+                            </div>
+
+                            <div class="action-text">
+
+                                <h3>Gestionar Reservas</h3>
+
+                                <p>Ver y editar reservas</p>
+
+                            </div>
+
+                        </a>
+
+
+                        <!-- OPINIONES -->
+
+                        <a
+                            href="../opiniones.html"
+                            class="action-card opinions-action"
+                        >
+
+                            <div class="action-icon yellow-action">
+
+                                <i class="fa-regular fa-star"></i>
+
+                            </div>
+
+                            <div class="action-text">
+
+                                <h3>Ver Opiniones</h3>
+
+                                <p>Gestionar reseñas</p>
+
+                            </div>
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </body>
+</html>

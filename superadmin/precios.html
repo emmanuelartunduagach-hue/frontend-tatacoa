@@ -1,0 +1,126 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Precios y Acomodaciones</title>
+        <link rel="icon" href="/img/logo.png">
+        <link rel="stylesheet" href="/CSS/precios.css">
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+            >
+    </head>
+    <body>
+
+        <div class="admin-container">
+            <aside class="sidebar">
+                <div>
+                    <div class="sidebar-top">
+
+                        <img
+                            src="/img/logo.png"
+                            alt="Logo"
+                            class="logo"
+                        >
+
+                        <button class="menu-btn" id="toggleSidebar">
+                            <i class="fa-solid fa-bars"></i>
+                        </button>
+
+                    </div>
+                    <div class="user-info">
+
+                        <div class="avatar">
+                            C
+                        </div>
+
+                        <div class="user-text">
+                            <h3>Carlos Administrador</h3>
+                            <span>Superadmin</span>
+                        </div>
+
+                    </div>
+                    <!-- MENU -->
+                    <nav class="sidebar-menu">
+
+                        <a href="dashboard.html">
+                            <i class="fa-solid fa-table-columns"></i>
+                            <span>Dashboard</span>
+                        </a>
+
+                        <a href="reservas.html">
+                            <i class="fa-regular fa-calendar"></i>
+                            <span>Gestión de Reservas</span>
+                        </a>
+
+                        <a href="gestion_de_tours.html">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Gestión de Tours</span>
+                        </a>
+
+                        <a href="guias.html">
+                            <i class="fa-solid fa-users"></i>
+                            <span>Gestión de Guías</span>
+                        </a>
+
+                        <a href="disponibilidad.html">
+                            <i class="fa-regular fa-clock"></i>
+                            <span>Disponibilidad</span>
+                        </a>
+
+                        <a href="precios.html" class="active">
+                            <i class="fa-solid fa-dollar-sign"></i>
+                            <span>Precios y Acomodaciones</span>
+                        </a>
+
+                        <a href="configuracion.html">
+                            <i class="fa-solid fa-gear"></i>
+                            <span>Configuración</span>
+                        </a>
+
+                    </nav>
+
+                </div>
+                <!-- LOGOUT -->
+                <div class="logout">
+
+                    <a href="/index.html">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        <span>Cerrar Sesión</span>
+                    </a>
+
+                </div>
+
+            </aside>
+            <main class="main-content">
+                <section class="prices-header">
+
+                    <div class="prices-title">
+
+                        <h1>Gestión de Precios y Acomodaciones</h1>
+
+                        <p>
+                            Administra las opciones de reserva y precios para cada tour
+                        </p>
+
+                    </div>
+
+                    <div class="view-only-badge">
+                        Edición disponible
+                    </div>
+
+                </section>
+                <section class="prices-container" id="prices-container"></section>
+            </main>
+       </div>
+        <script src="../js/app_storage.js"></script>
+        <script src="../js/precios.js"></script>
+        <script src="../js/sidebar.js"></script>
+    </body>
+</html>
+
+
+
+
+

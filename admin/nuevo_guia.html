@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Gestión de Guías</title>
+        <link rel="icon" href="/assets/img/logo.png">
+        <link rel="stylesheet" href="../css/guia.css">
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+            >
+    </head>
+    <body>
+        <div class="admin-container">
+            <aside class="sidebar">
+                <div>
+                    <div class="sidebar-top">
+
+                        <img
+                            src="../assets/img/logo.png"
+                            alt="Logo"
+                            class="logo"
+                        >
+
+                        <button class="menu-btn" id="toggleSidebar">
+                            <i class="fa-solid fa-bars"></i>
+                        </button>
+
+                    </div>
+                    <div class="user-info">
+
+                        <div class="avatar">
+                            M
+                        </div>
+
+                        <div class="user-text">
+                            <h3>María Gerente</h3>
+                            <span>Administrador</span>
+                        </div>
+
+                    </div>
+                    <!-- MENU -->
+                    <nav class="sidebar-menu">
+
+                        <a href="dashboard.html">
+
+                            <i class="fa-solid fa-table-columns"></i>
+
+                            <span>Dashboard</span>
+
+                        </a>
+                        <a
+                            href="reservas.html"
+                           
+                        >
+                            <i class="fa-regular fa-calendar"></i>
+                            <span>Gestión de Reservas</span>
+
+                        </a>
+                        <a href="guias.html" class="active">
+                            <i class="fa-solid fa-users"></i>
+                            <span>Gestión de Guías</span>
+
+                        </a>
+                        <a href="disponibilidad.html">
+
+                            <i class="fa-regular fa-clock"></i>
+
+                            <span>Disponibilidad</span>
+
+                        </a>
+                        <a href="precios.html">
+                            <i class="fa-solid fa-dollar-sign"></i>
+                            <span>Precios y Acomodaciones</span>
+
+                        </a>
+                        <a href="configuracion.html">
+                            
+                            <i class="fa-solid fa-gear"></i>
+                            <span>Configuración</span>
+
+                        </a>
+                    </nav>
+
+                </div>
+                <!-- LOGOUT -->
+                <div class="logout">
+
+                    <a href="../index.html">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        <span>Cerrar Sesión</span>
+                    </a>
+
+                </div>
+
+            </aside>
+            <!-- MAIN -->
+            <main class="main-content">
+
+                <!-- HEADER GUIAS -->
+                <section class="guides-header">
+
+                    <div class="guides-title">
+
+                        <h1>Gestión de Guías</h1>
+                        <p>
+                            Administra los guías turísticos y sus asignaciones
+                        </p>
+                    </div>
+                </section>
+                <section class="guides-stats">
+
+                    <!-- CARD 1: GUÍAS ACTIVOS -->
+                    <div class="guide-card">
+                        <div class="guide-top">
+                            <div class="guide-icon green-icon">
+                                <i class="fa-regular fa-circle-check"></i>
+                            </div>
+                            <h3 class="guide-number green-number">3</h3>
+                        </div>
+                        <h4>Guías Activos</h4>
+                    </div>
+
+                    <!-- CARD 2: TOURS ASIGNADOS -->
+                    <div class="guide-card">
+                        <div class="guide-top">
+                            <div class="guide-icon orange-icon">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <h3 class="guide-number orange-number">6</h3>
+                        </div>
+                        <h4>Tours Asignados</h4>
+                    </div>
+
+                    <!-- CARD 3: IDIOMAS DISPONIBLES -->
+                    <div class="guide-card">
+                        <div class="guide-top">
+                            <div class="guide-icon brown-icon">
+                                <i class="fa-solid fa-globe"></i>
+                            </div>
+                            <h3 class="guide-number brown-number">4</h3>
+                        </div>
+                        <h4>Idiomas Disponibles</h4>
+                    </div>
+                </section>
+                <section class="edit-guide-card">
+
+                    <h2 class="edit-title">Crear Guía</h2>
+
+                    <form class="edit-guide-form">
+
+                        <!-- FILA 1 -->
+                        <div class="form-row">
+
+                            <div class="form-group">
+                                <label>Nombre Completo *</label>
+                                <input type="text" value="Pedro Sánchez">
+                            </div>
+
+                            <div class="form-group">
+                                <label>
+                                    <i class="fa-regular fa-envelope"></i>
+                                    Email *
+                                </label>
+                                <input type="email" value="pedro.guide@tatacoa.com">
+                            </div>
+
+                        </div>
+
+                        <!-- FILA 2 -->
+                        <div class="form-row">
+
+                            <div class="password-box">
+
+                                <input 
+                                    type="password" 
+                                    id="password"
+                                    value="12345678"
+                                >
+
+                                <button 
+                                    type="button" 
+                                    class="toggle-password"
+                                    onclick="togglePassword()"
+                                >
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+
+                            </div>
+
+                            <div class="form-group">
+                                <label>
+                                    <i class="fa-solid fa-phone"></i>
+                                    Teléfono *
+                                </label>
+                                <input type="text" value="+57 310 111 2222">
+                            </div>
+
+                        </div>
+
+                        <!-- ESPECIALIDAD -->
+                        <div class="form-group full-width">
+                            <label>Especialidad *</label>
+                            <input type="text" value="Geología y Formaciones Rocosas">
+                        </div>
+
+                        <!-- IDIOMAS -->
+                        <div class="section-block">
+
+                            <div class="section-title">
+                                <i class="fa-solid fa-globe"></i>
+                                <span>Idiomas</span>
+                            </div>
+
+                            <div class="language-tags">
+
+                                <button type="button" class="tag active">
+                                    Español
+                                </button>
+
+                                <button type="button" class="tag active">
+                                    Inglés
+                                </button>
+
+                                <button type="button" class="tag">
+                                    Francés
+                                </button>
+
+                                <button type="button" class="tag">
+                                    Alemán
+                                </button>
+
+                                <button type="button" class="tag">
+                                    Italiano
+                                </button>
+
+                                <button type="button" class="tag">
+                                    Portugués
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <!-- TOURS -->
+                        <div class="section-block">
+
+                            <div class="section-title">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <span>Tours Asignados</span>
+                            </div>
+
+                            <div class="tour-grid">
+
+                                <div class="tour-box active-tour">
+
+                                    <div>
+                                        <h4>Desierto Rojo - Tour Completo</h4>
+                                        <p>Tatacoa Roja • 2 días</p>
+                                    </div>
+
+                                    <i class="fa-regular fa-circle-check"></i>
+
+                                </div>
+
+                                <div class="tour-box active-tour">
+
+                                    <div>
+                                        <h4>Desierto Rojo - Tour Completo</h4>
+                                        <p>Tatacoa Roja • 2 días</p>
+                                    </div>
+
+                                    <i class="fa-regular fa-circle-check"></i>
+
+                                </div>
+
+                                <div class="tour-box">
+
+                                    <div>
+                                        <h4>Atardecer Mágico</h4>
+                                        <p>Mirador Principal • Medio día</p>
+                                    </div>
+
+                                    <i class="fa-regular fa-circle-check"></i>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- BOTONES -->
+                        <div class="form-actions">
+
+                            <button type="submit" class="save-btn">
+                                <i class="fa-regular fa-floppy-disk"></i>
+                                Guardar Cambios
+                            </button>
+
+            
+                                <a href="guias.html" class="cancel-btn">
+                                    <i class="fa-solid fa-xmark"></i>
+                                    Cancelar
+                                </a>
+                            
+
+                        </div>
+
+                    </form>
+
+                </section>
+            </main>  
+            <script>
+
+                const tags = document.querySelectorAll('.tag');
+
+                tags.forEach(tag => {
+
+                    tag.addEventListener('click', () => {
+
+                        tag.classList.toggle('active');
+
+                    });
+
+                });
+
+             </script>  
+             <script>
+
+                const tours = document.querySelectorAll('.tour-box');
+
+                tours.forEach(tour => {
+
+                    tour.addEventListener('click', () => {
+
+                        tour.classList.toggle('active-tour');
+
+                    });
+
+                });
+
+            </script>   
+            <script>
+
+                function togglePassword(){
+
+                    const passwordInput = document.getElementById("password");
+
+                    const icon = document.querySelector(".toggle-password i");
+
+                    if(passwordInput.type === "password"){
+
+                        passwordInput.type = "text";
+
+                        icon.classList.remove("fa-eye");
+
+                        icon.classList.add("fa-eye-slash");
+
+                    }else{
+
+                        passwordInput.type = "password";
+
+                        icon.classList.remove("fa-eye-slash");
+
+                        icon.classList.add("fa-eye");
+                    }
+                }
+
+                </script> 
+    </body> 
+</html>
