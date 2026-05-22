@@ -724,3 +724,23 @@ body {
         align-self: flex-end;
     }
 }
+
+/* Ajustes para detalle embebido: centrar como página separada */
+#detalle{
+    max-width: 1200px;
+    margin: 28px auto 48px;
+    padding: 0 16px;
+}
+
+#detalle .galeria,
+#detalle .tour-section,
+#detalle .detalle-volver{
+    width: min(100%, 1200px);
+    margin: 0 auto;
+}
+
+/* Aumentar espacio superior para separar del navbar fijo */
+#detalle{
+    padding-top: 100px;
+}
+

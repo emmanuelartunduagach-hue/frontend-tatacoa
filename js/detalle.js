@@ -91,6 +91,22 @@
             return;
         }
 
+        config.precioBase = leerNumero(elementos.reservaCard.dataset.precioBase, config.precioBase);
+        config.precioTransporte = leerNumero(elementos.reservaCard.dataset.precioTransporte, config.precioTransporte);
+
+        const personasValor = Number(elementos.personasInput.value);
+        if (Number.isFinite(personasValor)) {
+            estado.personas = personasValor;
+        }
+
+        const habitacionActiva = document.querySelector('.habitacion.activa');
+        if (habitacionActiva) {
+            estado.habitacion = {
+                nombre: habitacionActiva.dataset.habitacion,
+                precio: leerNumero(habitacionActiva.dataset.precio, estado.habitacion.precio)
+            };
+        }
+
         const calculo = calcularReserva(elementos);
 
         elementos.precioTour.textContent = formatoPrecio(config.precioBase);
@@ -258,6 +274,8 @@
         inicializarReserva();
         actualizarReserva();
     }
+
+    window.actualizarReserva = actualizarReserva;
 
     if (document.readyState === 'loading') {
         document.addEventListener("DOMContentLoaded", inicializarDetalle);
