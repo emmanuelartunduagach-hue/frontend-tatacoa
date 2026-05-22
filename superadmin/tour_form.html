@@ -1,356 +1,269 @@
-﻿<!DOCTYPE html>
+﻿<!doctype html>
 <html lang="es">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>Gestión de Tours</title>
 
-    <link rel="icon" href="/img/logo.png">
+    <link rel="icon" href="/img/logo.png" />
 
-    <link rel="stylesheet" href="/CSS/tour_form.css">
+    <link rel="stylesheet" href="/CSS/tour_form.css" />
 
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-</head>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+  </head>
 
-<body>
-
+  <body>
     <div class="admin-container">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div>
+          <!-- TOP -->
+          <div class="sidebar-top">
+            <img src="/img/logo.png" alt="Tatacoa Verde" class="logo" />
 
-        <!-- SIDEBAR -->
-        <aside class="sidebar">
+            <button class="menu-btn">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
 
-            <div>
+          <!-- USER -->
+          <div class="user-info">
+            <div class="avatar">C</div>
 
-                <!-- TOP -->
-                <div class="sidebar-top">
+            <div class="user-text">
+              <h3>Carlos Administrador</h3>
+              <span>Superadmin</span>
+            </div>
+          </div>
 
-                    <img src="/img/logo.png"
-                        alt="Tatacoa Verde"
-                        class="logo">
+          <!-- MENU -->
+          <nav class="sidebar-menu">
+            <a href="dashboard.html">
+              <i class="fa-solid fa-table-columns"></i>
+              <span>Dashboard</span>
+            </a>
 
-                    <button class="menu-btn">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
+            <a href="gestion_de_reservas.html">
+              <i class="fa-regular fa-calendar"></i>
+              <span>Gestión de Reservas</span>
+            </a>
 
-                </div>
+            <a href="gestion_de_tours.html" class="active">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Gestión de Tours</span>
+            </a>
 
-                <!-- USER -->
-                <div class="user-info">
+            <a href="gestion_de_guias.html">
+              <i class="fa-solid fa-users"></i>
+              <span>Gestión de Guías</span>
+            </a>
 
-                    <div class="avatar">
-                        C
-                    </div>
+            <a href="disponibilidad.html">
+              <i class="fa-regular fa-clock"></i>
+              <span>Disponibilidad</span>
+            </a>
 
-                    <div class="user-text">
-                        <h3>Carlos Administrador</h3>
-                        <span>Superadmin</span>
-                    </div>
+            <a href="precios.html">
+              <i class="fa-solid fa-dollar-sign"></i>
+              <span>Precios y Acomodaciones</span>
+            </a>
 
-                </div>
+            <a href="configuracion.html">
+              <i class="fa-solid fa-gear"></i>
+              <span>Configuración</span>
+            </a>
+          </nav>
+        </div>
 
-                <!-- MENU -->
-                <nav class="sidebar-menu">
+        <!-- LOGOUT -->
+        <div class="logout">
+          <a href="/index.html">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            <span>Cerrar Sesión</span>
+          </a>
+        </div>
+      </aside>
 
-                    <a href="dashboard.html">
-                        <i class="fa-solid fa-table-columns"></i>
-                        <span>Dashboard</span>
-                    </a>
+      <!-- MAIN -->
+      <main class="main-content">
+        <!-- HEADER -->
+        <header class="top-header">
+          <h1>Gestión de Tours</h1>
 
-                    <a href="gestion_de_reservas.html">
-                        <i class="fa-regular fa-calendar"></i>
-                        <span>Gestión de Reservas</span>
-                    </a>
+          <a href="/index.html">
+            Ver sitio público
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </header>
 
-                    <a href="gestion_de_tours.html" class="active">
-                        <i class="fa-solid fa-location-dot"></i>
-                        <span>Gestión de Tours</span>
-                    </a>
+        <!-- FORM CARD -->
+        <section class="form-card">
+          <!-- Cambia este título dinámicamente -->
+          <h2 id="form-title">Editar Tour</h2>
 
-                    <a href="gestion_de_guias.html">
-                        <i class="fa-solid fa-users"></i>
-                        <span>Gestión de Guías</span>
-                    </a>
+          <!-- FORM -->
+          <form class="tour-form">
+            <!-- GRID -->
+            <div class="form-grid">
+              <!-- LEFT -->
+              <div class="form-group">
+                <label> Nombre del Tour * </label>
 
-                    <a href="disponibilidad.html">
-                        <i class="fa-regular fa-clock"></i>
-                        <span>Disponibilidad</span>
-                    </a>
+                <input
+                  type="text"
+                  id="input-title"
+                  value="Desierto Rojo - Tour Completo"
+                />
+              </div>
 
-                    <a href="precios.html">
-                        <i class="fa-solid fa-dollar-sign"></i>
-                        <span>Precios y Acomodaciones</span>
-                    </a>
+              <div class="form-group">
+                <label> Destino * </label>
 
-                    <a href="configuracion.html">
-                        <i class="fa-solid fa-gear"></i>
-                        <span>Configuración</span>
-                    </a>
+                <input type="text" id="input-location" value="Tatacoa Roja" />
+              </div>
 
-                </nav>
+              <div class="form-group">
+                <label>
+                  <i class="fa-solid fa-dollar-sign"></i>
+                  Precio *
+                </label>
 
+                <input type="number" id="input-price" value="250000" />
+              </div>
+
+              <div class="form-group">
+                <label>
+                  <i class="fa-solid fa-users"></i>
+                  Capacidad de Personas *
+                </label>
+
+                <input type="text" id="input-capacity" value="2-6 personas" />
+              </div>
+
+              <div class="form-group">
+                <label>
+                  <i class="fa-regular fa-clock"></i>
+                  Duración *
+                </label>
+
+                <input type="text" id="input-duration" value="2 días" />
+              </div>
+
+              <div class="form-group">
+                <label> URL Imagen Principal * </label>
+
+                <input
+                  type="text"
+                  id="input-image"
+                  value="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop"
+                />
+              </div>
             </div>
 
-            <!-- LOGOUT -->
-            <div class="logout">
+            <!-- DESCRIPTION -->
+            <div class="form-group full-width">
+              <label> Descripción * </label>
 
-                <a href="/index.html">
-                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                    <span>Cerrar Sesión</span>
-                </a>
-
-            </div>
-
-        </aside>
-
-        <!-- MAIN -->
-        <main class="main-content">
-
-            <!-- HEADER -->
-            <header class="top-header">
-
-                <h1>Gestión de Tours</h1>
-
-                <a href="/index.html">
-                    Ver sitio público
-                    <i class="fa-solid fa-arrow-right"></i>
-                </a>
-
-            </header>
-
-            <!-- FORM CARD -->
-            <section class="form-card">
-
-                <!-- Cambia este título dinámicamente -->
-                <h2 id="form-title">
-                    Editar Tour
-                </h2>
-
-                <!-- FORM -->
-                <form class="tour-form">
-
-                    <!-- GRID -->
-                    <div class="form-grid">
-
-                        <!-- LEFT -->
-                        <div class="form-group">
-
-                            <label>
-                                Nombre del Tour *
-                            </label>
-
-                            <input type="text"
-                                id="input-title"
-                                value="Desierto Rojo - Tour Completo">
-
-                        </div>
-
-                        <div class="form-group">
-
-                            <label>
-                                Destino *
-                            </label>
-
-                            <input type="text"
-                                id="input-location"
-                                value="Tatacoa Roja">
-
-                        </div>
-
-                        <div class="form-group">
-
-                            <label>
-                                <i class="fa-solid fa-dollar-sign"></i>
-                                Precio *
-                            </label>
-
-                            <input type="number"
-                                id="input-price"
-                                value="250000">
-
-                        </div>
-
-                        <div class="form-group">
-
-                            <label>
-                                <i class="fa-solid fa-users"></i>
-                                Capacidad de Personas *
-                            </label>
-
-                            <input type="text"
-                                id="input-capacity"
-                                value="2-6 personas">
-
-                        </div>
-
-                        <div class="form-group">
-
-                            <label>
-                                <i class="fa-regular fa-clock"></i>
-                                Duración *
-                            </label>
-
-                            <input type="text"
-                                id="input-duration"
-                                value="2 días">
-
-                        </div>
-
-                        <div class="form-group">
-
-                            <label>
-                                URL Imagen Principal *
-                            </label>
-
-                            <input type="text"
-                                id="input-image"
-                                value="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop">
-
-                        </div>
-
-                    </div>
-
-                    <!-- DESCRIPTION -->
-                    <div class="form-group full-width">
-
-                        <label>
-                            Descripción *
-                        </label>
-
-                        <textarea id="input-description">
+              <textarea id="input-description">
                             Sumérgete en la belleza única del desierto rojo de la Tatacoa...
-                        </textarea>
+                        </textarea
+              >
+            </div>
 
-                    </div>
+            <!-- GALLERY -->
+            <div class="gallery-section">
+              <div class="section-top">
+                <h3>
+                  <i class="fa-regular fa-image"></i>
+                  Galería de Imágenes
+                </h3>
 
-                    <!-- GALLERY -->
-                    <div class="gallery-section">
+                <button type="button" class="btn-secondary">
+                  + Agregar Imagen
+                </button>
+              </div>
 
-                        <div class="section-top">
+              <div class="gallery-grid">
+                <!-- SOLO APARECEN EN EDITAR -->
+                <!-- Puedes eliminarlas en modo crear -->
 
-                            <h3>
-                                <i class="fa-regular fa-image"></i>
-                                Galería de Imágenes
-                            </h3>
+                <div class="gallery-item">
+                  <img src="../assets/img/tour1.jpg" />
+                </div>
 
-                            <button type="button"
-                                class="btn-secondary">
-                                + Agregar Imagen
-                            </button>
+                <div class="gallery-item">
+                  <img src="../assets/img/tour2.jpg" />
+                </div>
 
-                        </div>
+                <div class="gallery-item">
+                  <img src="../assets/img/tour3.jpg" />
+                </div>
 
-                        <div class="gallery-grid">
+                <div class="gallery-item">
+                  <img src="../assets/img/tour4.jpg" />
+                </div>
+              </div>
+            </div>
 
-                            <!-- SOLO APARECEN EN EDITAR -->
-                            <!-- Puedes eliminarlas en modo crear -->
+            <!-- ITINERARY -->
+            <div class="itinerary-section">
+              <div class="section-top">
+                <h3>Itinerario</h3>
 
-                            <div class="gallery-item">
-                                <img src="../assets/img/tour1.jpg">
-                            </div>
+                <button type="button" class="btn-secondary">
+                  + Agregar Ítem
+                </button>
+              </div>
 
-                            <div class="gallery-item">
-                                <img src="../assets/img/tour2.jpg">
-                            </div>
+              <!-- ITEMS -->
+              <div class="itinerary-list">
+                <!-- SOLO EN EDITAR -->
+                <!-- En crear puedes dejar vacío -->
 
-                            <div class="gallery-item">
-                                <img src="../assets/img/tour3.jpg">
-                            </div>
+                <div class="itinerary-item">
+                  <div class="step">1</div>
 
-                            <div class="gallery-item">
-                                <img src="../assets/img/tour4.jpg">
-                            </div>
+                  <p>
+                    Día 1 - Mañana: Llegada y recorrido por el desierto rojo
+                  </p>
 
-                        </div>
+                  <button type="button" class="delete-item">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
 
-                    </div>
+            <!-- ACTIONS -->
+            <div class="form-actions">
+              <!-- CAMBIA TEXTO SEGÚN EL MODO -->
 
-                    <!-- ITINERARY -->
-                    <div class="itinerary-section">
+              <button type="submit" class="btn-primary">
+                <i class="fa-regular fa-floppy-disk"></i>
 
-                        <div class="section-top">
+                Guardar Cambios
+              </button>
 
-                            <h3>
-                                Itinerario
-                            </h3>
+              <a href="gestion_de_tours.html" class="btn-cancel">
+                <i class="fa-solid fa-xmark"></i>
 
-                            <button type="button"
-                                class="btn-secondary">
-                                + Agregar Ítem
-                            </button>
-
-                        </div>
-
-                        <!-- ITEMS -->
-                        <div class="itinerary-list">
-
-                            <!-- SOLO EN EDITAR -->
-                            <!-- En crear puedes dejar vacío -->
-
-                            <div class="itinerary-item">
-
-                                <div class="step">
-                                    1
-                                </div>
-
-                                <p>
-                                    Día 1 - Mañana:
-                                    Llegada y recorrido por el desierto rojo
-                                </p>
-
-                                <button type="button"
-                                    class="delete-item">
-                                    <i class="fa-solid fa-trash"></i>
-                                </button>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                    <!-- ACTIONS -->
-                    <div class="form-actions">
-
-                        <!-- CAMBIA TEXTO SEGÚN EL MODO -->
-
-                        <button type="submit"
-                            class="btn-primary">
-
-                            <i class="fa-regular fa-floppy-disk"></i>
-
-                            Guardar Cambios
-
-                        </button>
-
-                        
-                            <a href="gestion_de_tours.html"
-                                class="btn-cancel">
-
-                                    <i class="fa-solid fa-xmark"></i>
-
-                                    Cancelar
-
-                            </a>
-
-                        
-
-                    </div>
-
-                </form>
-
-            </section>
-
-        </main>
-
+                Cancelar
+              </a>
+            </div>
+          </form>
+        </section>
+      </main>
     </div>
-<script src="../js/app_storage.js"></script>
-         <script src="../js/tour_form.js"></script>
-
-</body>
-
+    <script src="../js/app_storage.js"></script>
+    <script src="../js/tour_form.js"></script>
+    <script src="../js/core/auth.js"></script>
+    <script src="../js/core/guards.js"></script>
+    <script>
+      TatacoaGuards.redirectIfMissingAuth(["superadmin"]);
+    </script>
+  </body>
 </html>
-
-

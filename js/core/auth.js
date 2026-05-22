@@ -1,68 +1,108 @@
 (function () {
-    const SESSION_KEY = 'tatacoa-session';
-    const USERS = [
-        { email: 'superadmin@tatacoa.com', password: 'superadmin123', role: 'superadmin', name: 'Carlos Administrador' },
-        { email: 'admin@tatacoa.com', password: 'admin123', role: 'admin', name: 'María Administradora' },
-        { email: 'guia@tatacoa.com', password: 'guia123', role: 'guia', name: 'Luis Guía' }
-    ];
 
-    const ROUTES = {
-        superadmin: 'superadmin/dashboard.html',
-        admin: 'admin/dashboard.html',
-        guia: 'guia/dashboard.html'
-    };
+    const API_URL =
+        'http://localhost:8080';
 
-    function authenticate(email, password) {
-        const normalizedEmail = String(email || '').trim().toLowerCase();
-        const normalizedPassword = String(password || '').trim();
-        return USERS.find((user) => user.email === normalizedEmail && user.password === normalizedPassword) || null;
+    const SESSION_KEY =
+        'tatacoa-session';
+
+    async function authenticate(
+        email,
+        password
+    ) {
+
+        try {
+
+            const response = await fetch(
+                `${API_URL}/api/usuarios/login`,
+                {
+                    method: 'POST',
+
+                    headers: {
+                        'Content-Type':
+                            'application/json'
+                    },
+
+                    body: JSON.stringify({
+                        correo: email,
+                        contraseña: password
+                    })
+                }
+            );
+
+            if (!response.ok) {
+
+                throw new Error(
+                    'Credenciales incorrectas'
+                );
+            }
+
+            const data =
+                await response.json();
+
+            return data;
+
+        } catch (error) {
+
+            console.error(error);
+
+            throw error;
+        }
+    }
+
+    function setSession(data) {
+
+        localStorage.setItem(
+            SESSION_KEY,
+            JSON.stringify(data)
+        );
     }
 
     function getSession() {
+
         try {
-            const raw = localStorage.getItem(SESSION_KEY);
-            return raw ? JSON.parse(raw) : null;
+
+            const raw =
+                localStorage.getItem(
+                    SESSION_KEY
+                );
+
+            return raw
+                ? JSON.parse(raw)
+                : null;
+
         } catch (error) {
+
             return null;
         }
     }
 
-    function setSession(user) {
-        const session = {
-            email: user.email,
-            role: user.role,
-            name: user.name,
-            startedAt: new Date().toISOString()
-        };
-
-        localStorage.setItem(SESSION_KEY, JSON.stringify(session));
-        return session;
-    }
-
     function clearSession() {
-        localStorage.removeItem(SESSION_KEY);
+
+        localStorage.removeItem(
+            SESSION_KEY
+        );
     }
 
-    function getRoute(role) {
-        return ROUTES[role] || 'index.html';
-    }
+    function getToken() {
 
-    function hasRole(session, roles) {
-        if (!session || !session.role) {
-            return false;
-        }
+        const session =
+            getSession();
 
-        return roles.includes(session.role);
+        return session?.token || null;
     }
 
     window.TatacoaAuth = {
+
         authenticate,
-        getSession,
+
         setSession,
+
+        getSession,
+
         clearSession,
-        getRoute,
-        hasRole,
-        routes: ROUTES,
-        users: USERS
+
+        getToken
     };
+
 })();

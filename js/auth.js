@@ -1,42 +1,86 @@
-async function login(correo, contraseña) {
+const API_URL = "http://localhost:8080";
 
-    try {
+(function () {
+  const SESSION_KEY = "tatacoa-session";
 
-        const response = await fetch(
-            `${API_URL}/api/usuarios/login`,
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
+  const ROUTES = {
+    superadmin: "superadmin/dashboard.html",
 
-                body: JSON.stringify({
-                    correo,
-                    contraseña
-                })
-            }
-        );
+    admin: "admin/dashboard.html",
 
-        if (!response.ok) {
-            throw new Error("Error login");
-        }
+    guia: "guia/dashboard.html",
+  };
 
-        const data = await response.json();
+  async function authenticate(email, password) {
+    const response = await fetch(`${API_URL}/api/usuarios/login`, {
+      method: "POST",
 
-        localStorage.setItem(
-            "token",
-            data.token
-        );
+      headers: {
+        "Content-Type": "application/json",
+      },
 
-        alert("Login correcto");
+      body: JSON.stringify({
+        correo: email,
+        contraseña: password,
+      }),
+    });
 
-        window.location.href =
-            "pages/dashboard.html";
-
-    } catch (error) {
-
-        console.error(error);
-
-        alert("Credenciales incorrectas");
+    if (!response.ok) {
+      return null;
     }
-}
+
+    const data = await response.json();
+
+    const session = {
+      email: email,
+
+      role: "superadmin",
+
+      token: data.token,
+
+      startedAt: new Date().toISOString(),
+    };
+
+    localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+
+    return session;
+  }
+
+  function getSession() {
+    try {
+      const raw = localStorage.getItem(SESSION_KEY);
+
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function clearSession() {
+    localStorage.removeItem(SESSION_KEY);
+  }
+
+  function getRoute(role) {
+    return ROUTES[role] || "index.html";
+  }
+
+  function hasRole(session, roles) {
+    if (!session || !session.role) {
+      return false;
+    }
+
+    return roles.includes(session.role);
+  }
+
+  window.TatacoaAuth = {
+    authenticate,
+
+    getSession,
+
+    clearSession,
+
+    getRoute,
+
+    hasRole,
+  };
+})();

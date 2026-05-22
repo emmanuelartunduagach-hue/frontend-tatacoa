@@ -1,509 +1,425 @@
-﻿<!DOCTYPE html>
+﻿<!doctype html>
 <html lang="es">
-
-    <head>
-        <meta charset="UTF-8">
-        <meta
-            name="viewport"
-            content="width=device-width, initial-scale=1.0"
-        >
-        <title>Gestión de Reservas</title>
-        <link
-            rel="icon"
-            href="/img/logo.png"
-        >
-        <link
-            rel="stylesheet"
-            href="/CSS/reservas.css"
-        >
-        <link
-            rel="stylesheet"
-            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-        >
-    </head>
-    <body>
-        <div class="admin-container">
-            <!-- SIDEBAR -->
-            <aside class="sidebar">
-                <div>
-                    <!-- TOP -->
-                    <div class="sidebar-top">
-                        <img
-                            src="/img/logo.png"
-                            alt="Logo"
-                            class="logo"
-                        >
-                        <button
-                            class="menu-btn"
-                            id="toggleSidebar"
-                        >
-                            <i class="fa-solid fa-bars"></i>
-                        </button>
-                    </div>
-                    <!-- USER -->
-                    <div class="user-info">
-                        <div class="avatar">
-                            C
-                        </div>
-                        <div class="user-text">
-                            <h3>Carlos Administrador</h3>
-                            <span>Superadmin</span>
-
-                        </div>
-                    </div>
-                    <!-- MENU -->
-                    <nav class="sidebar-menu">
-
-                        <a href="dashboard.html">
-
-                            <i class="fa-solid fa-table-columns"></i>
-
-                            <span>Dashboard</span>
-
-                        </a>
-                        <a
-                            href="reservas.html"
-                            class="active"
-                        >
-                            <i class="fa-regular fa-calendar"></i>
-                            <span>Gestión de Reservas</span>
-
-                        </a>
-
-                        <a href="gestion_de_tours.html">
-                            <i class="fa-solid fa-location-dot"></i>
-                            <span>Gestión de Tours</span>
-                        </a>
-
-                        <a href="guias.html">
-                            <i class="fa-solid fa-users"></i>
-                            <span>Gestión de Guías</span>
-
-                        </a>
-                        <a href="disponibilidad.html">
-
-                            <i class="fa-regular fa-clock"></i>
-
-                            <span>Disponibilidad</span>
-
-                        </a>
-                        <a href="precios.html">
-                            <i class="fa-solid fa-dollar-sign"></i>
-                            <span>Precios y Acomodaciones</span>
-
-                        </a>
-                        <a href="configuracion.html">
-                            <i class="fa-solid fa-gear"></i>
-                            <span>Configuración</span>
-
-                        </a>
-                    </nav>
-                </div>
-                <!-- LOGOUT -->
-                <div class="logout">
-                    <a href="/index.html">
-                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                        <span>Cerrar Sesión</span>
-                    </a>
-                </div>
-            </aside>
-            <!-- MAIN CONTENT -->
-            <main class="main-content">
-                <!-- HEADER -->
-                <header class="top-header">
-
-                    <h1>Gestión de Reservas</h1>
-
-                    <a href="../index.html">
-                        Ver sitio público
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-
-                </header>
-                <!-- ESTADISTICAS -->
-
-                <section class="booking-stats">
-                    <!-- PENDIENTES -->
-
-                    <div class="booking-card">
-
-                        <div class="booking-top">
-                            <div class="booking-icon pending-bg">
-                                <i class="fa-regular fa-clock"></i>
-                            </div>
-                            <h3 id="countPendientes">1</h3>
-                        </div>
-
-                        <h4>Pendientes</h4>
-                    </div>
-                    <!-- CONFIRMADAS -->
-                    <div class="booking-card">
-                        <div class="booking-top">
-                            <div class="booking-icon confirmed-bg">
-                                <i class="fa-regular fa-circle-check"></i>
-                            </div>
-                            <h3 id="countConfirmadas">4</h3>
-                        </div>
-                        <h4>Confirmadas</h4>
-                    </div>
-                    <!-- COMPLETADAS -->
-                    <div class="booking-card">
-                        <div class="booking-top">
-                            <div class="booking-icon completed-bg">
-                                <i class="fa-solid fa-check"></i>
-                            </div>
-                            <h3 id="countCompletadas">1</h3>
-                        </div>
-                        <h4>Completadas</h4>
-                    </div>
-                    <!-- CANCELADAS -->
-                    <div class="booking-card">
-                        <div class="booking-top">
-                            <div class="booking-icon canceled-bg">
-                                <i class="fa-regular fa-circle-xmark"></i>
-                            </div>
-                            <h3 id="countCanceladas">1</h3>
-                        </div>
-                        <h4>Canceladas</h4>
-                    </div>
-                </section>
-                <!-- SEARCH & FILTER -->
-
-                <section class="search-section">
-                    <div class="search-box">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                        <input
-                            type="text"
-                            placeholder="Buscar por cliente, ID o tour...">
-                    </div>
-                    <div class="filter-box">
-                        <i class="fa-solid fa-filter"></i>
-                        <select>
-                            <option>Todos los estados</option>
-                            <option>Pendiente</option>
-                            <option>Confirmada</option>
-                            <option>Completada</option>
-                            <option>Cancelada</option>
-                        </select>
-                    </div>
-                </section>
-                <!-- CALENDARIO RESERVAS -->
-                <section class="calendar-section">
-                    <!-- TITLE -->
-                    <div class="calendar-title">
-                        <i class="fa-regular fa-calendar"></i>
-                        <h2>Calendario de Reservas</h2>
-                    </div>
-                    <!-- DAY BLOCK -->
-                    <div class="day-block">
-                        <!-- DATE -->
-                        <div class="day-header">
-                            <div class="date-badge">
-                                sáb, 18 abr
-                            </div>
-                            <span>1 reserva</span>
-                        </div>
-                        <!-- RESERVA -->
-                        <div class="reservation-card">
-                            <div class="reservation-info">
-                                <div class="reservation-top">
-                                    <h3 id="reservaCliente">Roberto Díaz</h3>
-                                    <span class="status reserva-estado confirmed">
-                                        Confirmada
-                                    </span>
-                                    <small>BK-001242</small>
-                                </div>
-                                <div class="reservation-details">
-                                    <span>
-                                        <i class="fa-solid fa-location-dot"></i>
-                                        Ruta de Globos
-                                    </span>
-                                    <span id="reservaPersonas">
-                                        <i class="fa-solid fa-user-group"></i>
-                                        2 personas
-                                    </span>
-                                </div>
-                                <p>
-                                    Última modificación: Carlos Administrador - 19/04/2026 20:00
-                                </p>
-                            </div>
-                            <!-- PRICE -->
-                            <div id="reservaMonto"
-                                class="reservation-price">
-                                $700,000
-                            </div>
-                            <!-- PHONE -->
-                            <div id="reservaTelefono"
-                                class="reservation-phone">
-                                +57 305 678 9012
-                            </div>
-                            <!-- ACTION -->
-                            <div class="reservation-actions">
-
-                            <!-- WHATSAPP -->
-                            <a
-                                id="btnWhatsapp"
-                                class="view-btn whatsapp-btn"
-                                style="display: none;"
-                                target="_blank"
-                                href="https://api.whatsapp.com/send/?phone=573056789012&text=Hola+Roberto+D%C3%ADaz%21%0A%0AConfirmaci%C3%B3n+de+Reserva+-+Ruta+de+Globos%0A%0AFecha%3A+2026-04-19%0APersonas%3A+2%0ATotal%3A+%24700.000%0A%0AID+de+Reserva%3A+BK-001242%0A%0A%C2%A1Esperamos+verte+pronto+en+el+Desierto+de+la+Tatacoa%21&type=phone_number&app_absent=0">
-
-                                <i class="fa-brands fa-whatsapp"></i>
-
-                            </a>
-                            <!-- VER DETALLES -->
-                           <button
-                                class="view-btn"
-                                onclick="openModal()">
-
-                                <i class="fa-solid fa-eye"></i>
-
-                            </button>
-                        </div>
-                    </div>
-                </section>
-                <!-- MODAL DETALLES -->
-                <div class="modal-overlay" id="modalReserva">
-
-                    <div class="modal">
-
-                        <!-- HEADER -->
-                        <div class="modal-header">
-                            <h2>Detalles de Reserva</h2>
-
-                            <button class="close-modal" id="cerrarModal">
-                                <i class="fa-solid fa-xmark"></i>
-                            </button>
-                        </div>
-
-                        <!-- BODY -->
-                        <div class="modal-body">
-
-                            <div class="modal-grid">
-
-                                <div>
-                                    <p>ID de Reserva</p>
-                                    <h3>BK-001242</h3>
-                                </div>
-
-                                <div>
-                                    <p>Estado</p>
-                                    <span
-                                        id="cardEstado"
-                                        class="status confirmed">
-                                        Confirmada
-                                    </span>
-                                </div>
-
-                                <div>
-                                    <p>Cliente</p>
-                                    <h3 id="cardCliente">Roberto Díaz</h3>
-                                </div>
-
-                                <div>
-                                    <p>Email</p>
-                                    <h4>roberto@ejemplo.com</h4>
-                                </div>
-
-                                <div>
-                                    <p>Teléfono</p>
-                                    <h4 id="cardTelefono">
-                                        +57 305 678 9012
-                                    </h4>
-                                </div>
-
-                                <div>
-                                    <p>Tour</p>
-                                    <h4>Ruta de Globos</h4>
-                                </div>
-
-                                <div>
-                                    <p>Fecha</p>
-                                    <h4>2026-04-19</h4>
-                                </div>
-
-                                <div>
-                                    <p>Personas</p>
-                                    <h4 id="cardPersonas">
-                                        2
-                                    </h4>
-                                </div>
-
-                                <div>
-                                    <p>Monto</p>
-                                    <h2 id="cardMonto"
-                                        class="precio-modal">
-                                        $700,000
-                                    </h2>
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                        <!-- FOOTER -->
-                        <div class="modal-actions">
-
-                            <button
-                                class="btn confirmar"
-                                onclick="cambiarEstado('Confirmada')">
-                                <i class="fa-solid fa-check"></i>
-                                Confirmar
-                            </button>
-
-                            <button
-                                class="btn completar"
-                                onclick="cambiarEstado('Completada')">
-                                <i class="fa-solid fa-check-double"></i>
-                                Completar
-                            </button>
-
-                            <button 
-                                class="btn pendiente"
-                                onclick="cambiarEstado('Pendiente')">
-                                <i class="fa-regular fa-clock"></i>
-                                Marcar Pendiente
-                            </button>
-
-                            <button 
-                                class="btn cancelar"
-                                onclick="cambiarEstado('Cancelada')">
-                                <i class="fa-solid fa-xmark"></i>
-                                Cancelar
-                            </button>
-
-                            <button class="btn editar" id="abrirEditar">
-                                <i class="fa-solid fa-pen"></i>
-                                Editar
-                            </button>
-
-                            <button class="btn eliminar">
-                                <i class="fa-solid fa-trash"></i>
-                                Eliminar
-                            </button>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <!-- MODAL EDITAR -->
-                <div class="modal-overlay" id="modalEditar">
-
-                    <div class="modal modal-editar">
-
-                        <!-- HEADER -->
-                        <div class="modal-header">
-                            <h2>Editar Reserva</h2>
-
-                            <button class="close-modal" id="cerrarEditar">
-                                <i class="fa-solid fa-xmark"></i>
-                            </button>
-                        </div>
-
-                        <!-- BODY -->
-                        <div class="modal-body editar-body">
-
-                            <div class="editar-grid">
-
-                                <!-- Nombre -->
-                                <div class="input-group">
-                                    <label>Nombre del Cliente</label>
-                                    <input
-                                        type="text"
-                                        id="editCliente"
-                                        value="Roberto Díaz">
-                                </div>
-
-                                <!-- Email -->
-                                <div class="input-group">
-                                    <label>Email</label>
-                                    <input
-                                        type="email"
-                                        id="editEmail"
-                                        value="roberto@ejemplo.com">
-                                </div>
-
-                                <!-- Telefono -->
-                                <div class="input-group">
-                                    <label>Teléfono</label>
-                                    <input
-                                        type="text"
-                                        id="editTelefono"
-                                        value="+57 305 678 9012">
-                                </div>
-
-                                <!-- Fecha -->
-                                <div class="input-group">
-                                    <label>Fecha</label>
-                                    <input type="text" value="19/04/2026">
-                                </div>
-
-                                <!-- Personas -->
-                                <div class="input-group">
-                                    <label>Personas</label>
-                                    <input
-                                        type="number"
-                                        id="editPersonas"
-                                        value="2">
-                                </div>
-
-                                <!-- Monto -->
-                                <div class="input-group">
-                                    <label>Monto</label>
-                                    <input
-                                        type="text"
-                                        id="editMonto"
-                                        value="700000">
-                                </div>
-
-                            </div>
-
-                            <!-- textarea -->
-                            <div class="input-group textarea-group">
-                                <label>Solicitudes Especiales</label>
-
-                                <textarea></textarea>
-                            </div>
-
-                        </div>
-
-                        <!-- FOOTER -->
-                        <div class="modal-actions editar-actions">
-
-                            <button
-                                class="btn confirmar"
-                                onclick="guardarCambios()">
-                                <i class="fa-solid fa-check"></i>
-                                Guardar Cambios
-                            </button>
-
-                            <button class="btn cancelar" id="cancelarEditar">
-                                <i class="fa-solid fa-xmark"></i>
-                                Cancelar
-                            </button>
-
-                        </div>
-
-                    </div>
-
-                </div>
-            </main>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestión de Reservas</title>
+    <link rel="icon" href="/img/logo.png" />
+    <link rel="stylesheet" href="/CSS/reservas.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="admin-container">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div>
+          <!-- TOP -->
+          <div class="sidebar-top">
+            <img src="/img/logo.png" alt="Logo" class="logo" />
+            <button class="menu-btn" id="toggleSidebar">
+              <i class="fa-solid fa-bars"></i>
+            </button>
+          </div>
+          <!-- USER -->
+          <div class="user-info">
+            <div class="avatar">C</div>
+            <div class="user-text">
+              <h3>Carlos Administrador</h3>
+              <span>Superadmin</span>
+            </div>
+          </div>
+          <!-- MENU -->
+          <nav class="sidebar-menu">
+            <a href="dashboard.html">
+              <i class="fa-solid fa-table-columns"></i>
+
+              <span>Dashboard</span>
+            </a>
+            <a href="reservas.html" class="active">
+              <i class="fa-regular fa-calendar"></i>
+              <span>Gestión de Reservas</span>
+            </a>
+
+            <a href="gestion_de_tours.html">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Gestión de Tours</span>
+            </a>
+
+            <a href="guias.html">
+              <i class="fa-solid fa-users"></i>
+              <span>Gestión de Guías</span>
+            </a>
+            <a href="disponibilidad.html">
+              <i class="fa-regular fa-clock"></i>
+
+              <span>Disponibilidad</span>
+            </a>
+            <a href="precios.html">
+              <i class="fa-solid fa-dollar-sign"></i>
+              <span>Precios y Acomodaciones</span>
+            </a>
+            <a href="configuracion.html">
+              <i class="fa-solid fa-gear"></i>
+              <span>Configuración</span>
+            </a>
+          </nav>
         </div>
- 
+        <!-- LOGOUT -->
+        <div class="logout">
+          <a href="/index.html">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            <span>Cerrar Sesión</span>
+          </a>
+        </div>
+      </aside>
+      <!-- MAIN CONTENT -->
+      <main class="main-content">
+        <!-- HEADER -->
+        <header class="top-header">
+          <h1>Gestión de Reservas</h1>
 
-        <!-- ====================================== -->
-<!-- MODAL RESERVA -->
-<!-- ====================================== -->
+          <a href="../index.html">
+            Ver sitio público
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </header>
+        <!-- ESTADISTICAS -->
 
+        <section class="booking-stats">
+          <!-- PENDIENTES -->
 
+          <div class="booking-card">
+            <div class="booking-top">
+              <div class="booking-icon pending-bg">
+                <i class="fa-regular fa-clock"></i>
+              </div>
+              <h3 id="countPendientes">1</h3>
+            </div>
 
-<script src="../js/reservas.js"></script>
+            <h4>Pendientes</h4>
+          </div>
+          <!-- CONFIRMADAS -->
+          <div class="booking-card">
+            <div class="booking-top">
+              <div class="booking-icon confirmed-bg">
+                <i class="fa-regular fa-circle-check"></i>
+              </div>
+              <h3 id="countConfirmadas">4</h3>
+            </div>
+            <h4>Confirmadas</h4>
+          </div>
+          <!-- COMPLETADAS -->
+          <div class="booking-card">
+            <div class="booking-top">
+              <div class="booking-icon completed-bg">
+                <i class="fa-solid fa-check"></i>
+              </div>
+              <h3 id="countCompletadas">1</h3>
+            </div>
+            <h4>Completadas</h4>
+          </div>
+          <!-- CANCELADAS -->
+          <div class="booking-card">
+            <div class="booking-top">
+              <div class="booking-icon canceled-bg">
+                <i class="fa-regular fa-circle-xmark"></i>
+              </div>
+              <h3 id="countCanceladas">1</h3>
+            </div>
+            <h4>Canceladas</h4>
+          </div>
+        </section>
+        <!-- SEARCH & FILTER -->
+
+        <section class="search-section">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="Buscar por cliente, ID o tour..." />
+          </div>
+          <div class="filter-box">
+            <i class="fa-solid fa-filter"></i>
+            <select>
+              <option>Todos los estados</option>
+              <option>Pendiente</option>
+              <option>Confirmada</option>
+              <option>Completada</option>
+              <option>Cancelada</option>
+            </select>
+          </div>
+        </section>
+        <!-- CALENDARIO RESERVAS -->
+        <section class="calendar-section">
+          <!-- TITLE -->
+          <div class="calendar-title">
+            <i class="fa-regular fa-calendar"></i>
+            <h2>Calendario de Reservas</h2>
+          </div>
+          <!-- DAY BLOCK -->
+          <div class="day-block">
+            <!-- DATE -->
+            <div class="day-header">
+              <div class="date-badge">sáb, 18 abr</div>
+              <span>1 reserva</span>
+            </div>
+            <!-- RESERVA -->
+            <div class="reservation-card">
+              <div class="reservation-info">
+                <div class="reservation-top">
+                  <h3 id="reservaCliente">Roberto Díaz</h3>
+                  <span class="status reserva-estado confirmed">
+                    Confirmada
+                  </span>
+                  <small>BK-001242</small>
+                </div>
+                <div class="reservation-details">
+                  <span>
+                    <i class="fa-solid fa-location-dot"></i>
+                    Ruta de Globos
+                  </span>
+                  <span id="reservaPersonas">
+                    <i class="fa-solid fa-user-group"></i>
+                    2 personas
+                  </span>
+                </div>
+                <p>
+                  Última modificación: Carlos Administrador - 19/04/2026 20:00
+                </p>
+              </div>
+              <!-- PRICE -->
+              <div id="reservaMonto" class="reservation-price">$700,000</div>
+              <!-- PHONE -->
+              <div id="reservaTelefono" class="reservation-phone">
+                +57 305 678 9012
+              </div>
+              <!-- ACTION -->
+              <div class="reservation-actions">
+                <!-- WHATSAPP -->
+                <a
+                  id="btnWhatsapp"
+                  class="view-btn whatsapp-btn"
+                  style="display: none"
+                  target="_blank"
+                  href="https://api.whatsapp.com/send/?phone=573056789012&text=Hola+Roberto+D%C3%ADaz%21%0A%0AConfirmaci%C3%B3n+de+Reserva+-+Ruta+de+Globos%0A%0AFecha%3A+2026-04-19%0APersonas%3A+2%0ATotal%3A+%24700.000%0A%0AID+de+Reserva%3A+BK-001242%0A%0A%C2%A1Esperamos+verte+pronto+en+el+Desierto+de+la+Tatacoa%21&type=phone_number&app_absent=0"
+                >
+                  <i class="fa-brands fa-whatsapp"></i>
+                </a>
+
+                <!-- VER DETALLES -->
+                <button class="view-btn" onclick="openModal()">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+            </div>
+            <!-- reservation-card -->
+          </div>
+          <!-- day-block -->
+        </section>
+        <!-- MODAL DETALLES -->
+        <div class="modal-overlay" id="modalReserva">
+          <div class="modal">
+            <!-- HEADER -->
+            <div class="modal-header">
+              <h2>Detalles de Reserva</h2>
+
+              <button class="close-modal" id="cerrarModal">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+
+            <!-- BODY -->
+            <div class="modal-body">
+              <div class="modal-grid">
+                <div>
+                  <p>ID de Reserva</p>
+                  <h3>BK-001242</h3>
+                </div>
+
+                <div>
+                  <p>Estado</p>
+                  <span id="cardEstado" class="status confirmed">
+                    Confirmada
+                  </span>
+                </div>
+
+                <div>
+                  <p>Cliente</p>
+                  <h3 id="cardCliente">Roberto Díaz</h3>
+                </div>
+
+                <div>
+                  <p>Email</p>
+                  <h4>roberto@ejemplo.com</h4>
+                </div>
+
+                <div>
+                  <p>Teléfono</p>
+                  <h4 id="cardTelefono">+57 305 678 9012</h4>
+                </div>
+
+                <div>
+                  <p>Tour</p>
+                  <h4>Ruta de Globos</h4>
+                </div>
+
+                <div>
+                  <p>Fecha</p>
+                  <h4>2026-04-19</h4>
+                </div>
+
+                <div>
+                  <p>Personas</p>
+                  <h4 id="cardPersonas">2</h4>
+                </div>
+
+                <div>
+                  <p>Monto</p>
+                  <h2 id="cardMonto" class="precio-modal">$700,000</h2>
+                </div>
+              </div>
+            </div>
+
+            <!-- FOOTER -->
+            <div class="modal-actions">
+              <button
+                class="btn confirmar"
+                onclick="cambiarEstado('Confirmada')"
+              >
+                <i class="fa-solid fa-check"></i>
+                Confirmar
+              </button>
+
+              <button
+                class="btn completar"
+                onclick="cambiarEstado('Completada')"
+              >
+                <i class="fa-solid fa-check-double"></i>
+                Completar
+              </button>
+
+              <button
+                class="btn pendiente"
+                onclick="cambiarEstado('Pendiente')"
+              >
+                <i class="fa-regular fa-clock"></i>
+                Marcar Pendiente
+              </button>
+
+              <button class="btn cancelar" onclick="cambiarEstado('Cancelada')">
+                <i class="fa-solid fa-xmark"></i>
+                Cancelar
+              </button>
+
+              <button class="btn editar" id="abrirEditar">
+                <i class="fa-solid fa-pen"></i>
+                Editar
+              </button>
+
+              <button class="btn eliminar">
+                <i class="fa-solid fa-trash"></i>
+                Eliminar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODAL EDITAR -->
+        <div class="modal-overlay" id="modalEditar">
+          <div class="modal modal-editar">
+            <!-- HEADER -->
+            <div class="modal-header">
+              <h2>Editar Reserva</h2>
+
+              <button class="close-modal" id="cerrarEditar">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+
+            <!-- BODY -->
+            <div class="modal-body editar-body">
+              <div class="editar-grid">
+                <!-- Nombre -->
+                <div class="input-group">
+                  <label>Nombre del Cliente</label>
+                  <input type="text" id="editCliente" value="Roberto Díaz" />
+                </div>
+
+                <!-- Email -->
+                <div class="input-group">
+                  <label>Email</label>
+                  <input
+                    type="email"
+                    id="editEmail"
+                    value="roberto@ejemplo.com"
+                  />
+                </div>
+
+                <!-- Telefono -->
+                <div class="input-group">
+                  <label>Teléfono</label>
+                  <input
+                    type="text"
+                    id="editTelefono"
+                    value="+57 305 678 9012"
+                  />
+                </div>
+
+                <!-- Fecha -->
+                <div class="input-group">
+                  <label>Fecha</label>
+                  <input type="text" value="19/04/2026" />
+                </div>
+
+                <!-- Personas -->
+                <div class="input-group">
+                  <label>Personas</label>
+                  <input type="number" id="editPersonas" value="2" />
+                </div>
+
+                <!-- Monto -->
+                <div class="input-group">
+                  <label>Monto</label>
+                  <input type="text" id="editMonto" value="700000" />
+                </div>
+              </div>
+
+              <!-- textarea -->
+              <div class="input-group textarea-group">
+                <label>Solicitudes Especiales</label>
+
+                <textarea></textarea>
+              </div>
+            </div>
+
+            <!-- FOOTER -->
+            <div class="modal-actions editar-actions">
+              <button class="btn confirmar" onclick="guardarCambios()">
+                <i class="fa-solid fa-check"></i>
+                Guardar Cambios
+              </button>
+
+              <button class="btn cancelar" id="cancelarEditar">
+                <i class="fa-solid fa-xmark"></i>
+                Cancelar
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ====================================== -->
+    <!-- MODAL RESERVA -->
+    <!-- ====================================== -->
+
+    <script src="../js/reservas.js"></script>
     <script src="../js/sidebar.js"></script>
-    </body>
+    <script src="../js/core/auth.js"></script>
+    <script src="../js/core/guards.js"></script>
+    <script>
+      TatacoaGuards.redirectIfMissingAuth(["superadmin"]);
+    </script>
+  </body>
 </html>
-
-
-
-
